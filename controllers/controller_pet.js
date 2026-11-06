@@ -1,4 +1,3 @@
-const express = require('express');
 const pool = require('../config/db');
 
 async function getall (req, res) 

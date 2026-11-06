@@ -1,4 +1,3 @@
-const express = require('express');
 const pool = require('../config/db');
 const bcrypt = require('bcryptjs');
 
@@ -11,7 +10,8 @@ async function getall (req, res)
     res.json(users.rows);//send as a responce all the users retreived
 }catch(err)
 {
-    res.status(500).json({error:'An database error occured'});
+    console.error(err);
+    res.status(500).json({error:'A database error occured'});
 }
 }
 
