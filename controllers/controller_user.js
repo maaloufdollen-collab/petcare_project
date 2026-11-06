@@ -59,9 +59,9 @@ async function update(req,res)
         {
             return res.status(400).json({error:'No fields to update'});//Bad request 
         }
-        //COALESCE() is a function that return the first value that is not null
-        const result=await pool.query('UPDATE "user" SET full_name = COALESCE($1, full_name),email = COALESCE($2, email) WHERE user_id = $3 RETURNING user_id, full_name, email',[full_name ?? null, email ?? null, id]);
-        //full_name ?? null means that if full_name has a value use it idf not full_name is null
+        //COALESCE() is a function that returns the first value that is not null
+        const result=await pool.query('UPDATE "user" SET full_name = COALESCE($1, full_name), email = COALESCE($2, email) WHERE user_id = $3 RETURNING user_id, full_name, email',[full_name ?? null, email ?? null, id]);
+        //full_name ?? null means that if full_name has a value use it if not full_name is null
         
         if(result.rows.length===0)
         {
@@ -90,4 +90,4 @@ async function deleteUser(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
-module.exports={getall,getById,create,update,deleteUser};
+module.exports={getall, getById, create, update, deleteUser};
