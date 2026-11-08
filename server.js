@@ -1,5 +1,5 @@
-// require('dotenv').config();
-require('dotenv').config({path: __dirname + '/.env'});
+ require('dotenv').config();
+//require('dotenv').config({path: __dirname + '/.env'});
 
 const { once } = require('events');
 const app = require('./app');
