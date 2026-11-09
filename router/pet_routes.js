@@ -5,9 +5,12 @@ const petController= require('../controllers/controller_pet.js');
 const validateId=require('../middlewares/validateId');
 
 router.get('/', petController.getall);
+router.get('/name',petController.getByname);
 router.get('/user/id/:id',validateId,petController.getByUser);
 router.get('/:id',validateId,petController.getById);
 router.get('/user/name/:full_name',petController.getByuserName);
+router.get('/:id/age',validateId,petController.calculateAge);
+router.get('/:id/life-stage',validateId,petController.PetLifeStage);
 
 router.post("/",petController.create);
 

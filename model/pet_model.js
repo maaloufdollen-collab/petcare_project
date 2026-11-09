@@ -18,6 +18,11 @@ async function findPetById(id)
      return result.rows[0];
 }
 
+async function findPetByName(name)
+{
+    const result=await pool.query(`SELECT * FROM "pets" WHERE p_name=$1`,[name]);
+    return result.rows[0];
+}
 async function findPetByUserName(name)
 {
     const result=await pool.query(`SELECT "pets"."p_id","pets"."p_name","pets"."breed","pets"."species",TO_CHAR("pets"."birthday",'YYYY-MM-DD')AS birthday,"pets"."gender","pets"."weight","pets"."user_id" FROM "pets" JOIN "user" ON "pets".user_id="user".user_id WHERE "user".full_name=$1`,[name]);
@@ -26,8 +31,8 @@ async function findPetByUserName(name)
 
 async function createPet(p_name,breed,species,birthday,gender,weight,user_id)
 {
-    const new_pet=await pool.query(`INSERT INTO "pets"(p_name,breed,species,birthday,gender,weight,user_id) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING p_name,breed,species,birthday,gender,weight,user_id`,[p_name,breed,species,birthday,gender,weight,user_id]);
-    const result=await pool.query(`SELECT p_id,p_name,breed,species,TO_CHAR(birthday,'YYYY-MM-DD') AS birthday,gender,weight,user_idFROM "pets" WHERE p_id=$1`,[new_pet.rows[0].p_id]);
+    const new_pet=await pool.query(`INSERT INTO "pets"(p_name,breed,species,birthday,gender,weight,user_id) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING p_id`,[p_name,breed,species,birthday,gender,weight,user_id]);
+    const result=await pool.query(`SELECT p_id,p_name,breed,species,TO_CHAR(birthday,'YYYY-MM-DD') AS birthday,gender,weight,user_id FROM "pets" WHERE p_id=$1`,[new_pet.rows[0].p_id]);
 
     return result.rows[0];
 }
@@ -44,9 +49,21 @@ async function updatePet(p_name,breed,species,birthday,gender,weight,id)
     return updated.rows;
 }
 
+async function calculatePetAge(id)
+{
+    const result=await pool.query(`SELECT p_id,p_name,TO_CHAR(birthday,'YYYY-MM-DD')AS birthday, EXTRACT(YEAR FROM AGE(CURRENT_DATE,birthday))AS age FROM "pets" WHERE p_id=$1`,[id]);
+    return result.rows[0];
+}//AGE(CURRENT_DATE,birthday)calculates the time between today's date and the pet's birthday EXTRACT => Extract only the number of completed years
+
+async function findPetLifeStage(id)
+{
+     const result=await pool.query(`SELECT p_id,p_name,species,TO_CHAR(birthday,'YYYY-MM-DD')AS birthday, EXTRACT(YEAR FROM AGE(CURRENT_DATE,birthday))AS age FROM "pets" WHERE p_id=$1`,[id]);
+    return result.rows[0];
+}
+
 async function delPet(id)
 {
      const result=await pool.query('DELETE FROM "pets" WHERE p_id=$1 RETURNING p_id',[id]);//[id] at the end it means that the first value entered is id
      return result.rows;
 }
-module.exports={findall,findPetsByUser,findPetById,findPetByUserName,createPet,updatePet,delPet};
+module.exports={findall,findPetsByUser,findPetById,findPetByUserName,findPetByName,createPet,updatePet,calculatePetAge,findPetLifeStage,delPet};

@@ -3,6 +3,7 @@ const app = express();
 const userRoutes=require('./router/user_routes');
 const petRoutes=require('./router/pet_routes');
 const vaccinationRoutes = require('./router/vaccination_routes');
+const appointmentRoutes=require('./router/appointment_routes');
 
 app.use(express.json());//middleware to parse JSON body
 
@@ -13,6 +14,7 @@ app.get('/',(req,res)=>{
 app.use('/user',userRoutes);
 app.use('/pet',petRoutes);
 app.use('/vaccination',vaccinationRoutes);
+app.use('/appointment',appointmentRoutes);
 
 // Express's own catch-all for anything that didn't match a route above
 app.use((req, res) => {

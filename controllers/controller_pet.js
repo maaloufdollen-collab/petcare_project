@@ -39,6 +39,27 @@ async function getById(req,res)
     }
 }
 
+async function getByname(req,res)
+{
+    try{
+        const name=req.query.name;
+        if(!name||!name.trim())
+        {
+            return res.status(400).json({error:'Pet name is required'});
+        }
+
+        const result=await pet_model.findPetByName(name.trim());
+        if(result.length===0)
+        {
+            return res.status(404).json({error:'Pet not found'});
+        }
+        res.json(result);
+    }catch(err)
+    {
+        res.status(500).json({error:'A database error occured'});
+    }
+}
+
 async function getByuserName(req,res)
 {
     try{
@@ -99,6 +120,65 @@ async function update(req,res)
     }
 }
 
+async function calculateAge(req,res)
+{
+    try{
+        const id=req.validatedId;
+        const result=await pet_model.calculatePetAge(id);
+        
+        if(result.length===0)
+        {
+            res.status(404).json({error:'Pet not found'});
+        }
+
+        res.json(result);
+    }catch(err)
+    {
+        res.status(500).json({error:'A database error occured'});
+    }
+}
+
+async function PetLifeStage(req,res)
+{
+    try{
+        const id=req.validatedId;
+        const pet=await pet_model.findPetLifeStage(id);
+
+        if(!pet)
+        {
+            res.status(404).json({error:'Pet not found'});
+        }
+
+        const age=pet.age;
+        const species=pet.species.toLowerCase();
+        let life_stage;
+        if(species==='dog')
+        {
+            if(age<1)
+                life_stage='Puppy';
+            else if(age<7)
+                life_stage='Adult';
+            else life_stage='Senior';
+        }
+        else if(species==='cat')
+        {
+            if(age<1)
+                life_stage='Kitten';
+            else if(age<11)
+                life_stage='Adult';
+            else life_stage='Senior';
+        }
+        else{
+            life_stage='Not classified';
+        }
+        res.json({...pet,life_stage:life_stage});//life_stage:life_stage first one is the name the second one is the variable stored "Senior"etc
+        //...pet spread operator it includes all the propeties from pet object
+    }catch(err)
+    {
+        res.status(500).json({error:'A database error occured'});
+    }
+}
+
 async function deletePet(req,res)
 {
     try{
@@ -115,4 +195,4 @@ async function deletePet(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
-module.exports={getall, getByUser, getById, getByuserName, create, update, deletePet};
+module.exports={getall, getByUser, getById,getByname, getByuserName, create, update,calculateAge,PetLifeStage,deletePet};
