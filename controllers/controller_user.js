@@ -1,13 +1,13 @@
 const bcrypt = require('bcryptjs');//its for hashed password
-const user_model=require('../model/user_model');
-const crypto=require('crypto');
+const user_model = require('../model/user_model');
+const crypto = require('crypto');
 
 async function getall (req, res) 
- {
+{
   try{
     //pool.query is to send SQL query to PostgreSql
     const users=await user_model.findallUsers();
-    res.json(users);//send as a response all the users retreived
+    res.json(users);//send as a response all the users retrieved
 }catch(err)
 {
     console.error(err);
@@ -235,11 +235,11 @@ async function update(req,res)
         const result=await user_model.updateUser(full_name,email,id);
         //full_name ?? null means that if full_name has a value use it if not full_name is null
         
-        if(result.length===0)
+        if(!result)
         {
             return res.status(404).json({error:'User not found'});//request not found
         }
-        res.json(result[0]);
+        res.json(result);
     }catch(err)
     {
         res.status(500).json({error:'Database error has occured'});
@@ -262,4 +262,4 @@ async function deleteUser(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
-module.exports={getall, getById, login, create,changePass,forgotPass,resetPass, update, deleteUser};
+module.exports={getall, getById, login, create, changePass, forgotPass, resetPass, update, deleteUser};

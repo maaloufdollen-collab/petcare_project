@@ -6,7 +6,7 @@ async function getall(req, res)
     try{
         //pool.query is to send SQL query to PostgreSql
         const vaccinations = await vacc_model.findAll();
-        res.json(vaccinations); //send as a responce all the vaccinations retreived
+        res.json(vaccinations); //send as a response all the vaccinations retrieved
     }catch(err){
         res.status(500).json({error:'A database error occured'});
     }
@@ -42,7 +42,7 @@ async function getBypetName(req,res)
 {
     try{
         const name = req.params.p_name;
-        const result = await vacc_model.getByPetName(name);
+        const result = await vacc_model.findByPetName(name);
         if(result.length===0) //no vaccinations found
         {
             return res.status(404).json({error:'Vaccination not found'});

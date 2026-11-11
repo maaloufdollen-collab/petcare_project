@@ -46,7 +46,7 @@ async function updatePet(p_name,breed,species,birthday,gender,weight,id)
     }
     const updated=await pool.query(`SELECT p_id,p_name,breed,species,TO_CHAR(birthday,'YYYY-MM-DD') AS birthday,gender,weight,user_id FROM "pets" WHERE p_id=$1`,[id]);
 
-    return updated.rows;
+    return updated.rows[0];
 }
 
 async function calculatePetAge(id)

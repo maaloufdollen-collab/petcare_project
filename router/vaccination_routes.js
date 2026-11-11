@@ -6,8 +6,8 @@ const validateId = require('../middlewares/validateId');
 
 router.get('/', vaccinationController.getall);
 router.get('/pet/id/:id', validateId, vaccinationController.getByPet);
-router.get('/:id', validateId, vaccinationController.getById);
 router.get('/pet/name/:p_name', vaccinationController.getBypetName);
+router.get('/:id', validateId, vaccinationController.getById);
 
 router.post('/', vaccinationController.create);
 

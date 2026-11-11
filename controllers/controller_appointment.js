@@ -1,4 +1,3 @@
-const pool = require('../config/db');
 const appointment_model=require('../model/appointment_model');
 
 async function getall (req, res) 
