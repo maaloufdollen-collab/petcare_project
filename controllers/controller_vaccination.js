@@ -1,4 +1,3 @@
-const pool = require('../config/db');
 const vacc_model=require('../model/vaccination_model');
 
 async function getall(req, res)
