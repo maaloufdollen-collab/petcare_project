@@ -1,4 +1,3 @@
-const pool = require('../config/db');
 const pet_model=require('../model/pet_model');
 
 async function getall (req, res) 
@@ -6,7 +5,7 @@ async function getall (req, res)
   try{
     //pool.query is to send SQL query to PostgreSql
     const pets=await pet_model.findall();
-    res.json(pets);//send as a responce all the pets retreived
+    res.json(pets);//send as a response all the pets retrieved
 }catch(err)
 {
     res.status(500).json({error:'A database error occured'});
@@ -109,11 +108,11 @@ async function update(req,res)
         const result=await pet_model.updatePet(p_name,breed,species,birthday,gender,weight,id);
         //p_name ?? null => that if p_name has a value use this value if not its equal to null
 
-        if(result.length===0)
+        if(!result)
         {
             return res.status(404).json({error:'Pet not found'});
         }
-        res.json(result[0]);
+        res.json(result);
     }catch(err)
     {
         res.status(500).json({error:'Database error has occured'});

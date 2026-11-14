@@ -39,7 +39,7 @@ async function updatePass(id,password_hash)
 async function updateUser(full_name,email,id)
 {
       const result=await pool.query('UPDATE "user" SET full_name = COALESCE($1, full_name), email = COALESCE($2, email) WHERE user_id = $3 RETURNING user_id, full_name, email',[full_name ?? null, email ?? null, id]);
-      return result.rows;
+      return result.rows[0];
 }
 
 async function saveChangedPass(email,code_hash)

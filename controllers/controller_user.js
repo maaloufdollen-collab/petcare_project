@@ -235,11 +235,11 @@ async function update(req,res)
         const result=await user_model.updateUser(full_name,email,id);
         //full_name ?? null means that if full_name has a value use it if not full_name is null
         
-        if(result.length===0)
+        if(!result)
         {
             return res.status(404).json({error:'User not found'});//request not found
         }
-        res.json(result[0]);
+        res.json(result);
     }catch(err)
     {
         res.status(500).json({error:'Database error has occured'});

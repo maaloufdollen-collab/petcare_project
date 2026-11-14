@@ -42,11 +42,11 @@ async function updatePet(p_name,breed,species,birthday,gender,weight,id)
       const result=await pool.query('UPDATE "pets" SET p_name = COALESCE($1, p_name), breed = COALESCE($2, breed), species = COALESCE($3, species), birthday = COALESCE($4, birthday), gender = COALESCE($5, gender), weight = COALESCE($6, weight) WHERE p_id=$7 RETURNING p_id',[p_name ?? null, breed ?? null, species ?? null, birthday ?? null, gender ?? null, weight ?? null, id]);
       if(result.rows.length===0)
     {
-        return [];
+        return null;
     }
     const updated=await pool.query(`SELECT p_id,p_name,breed,species,TO_CHAR(birthday,'YYYY-MM-DD') AS birthday,gender,weight,user_id FROM "pets" WHERE p_id=$1`,[id]);
 
-    return updated.rows;
+    return updated.rows[0];
 }
 
 async function calculatePetAge(id)

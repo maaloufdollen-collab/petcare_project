@@ -1,4 +1,3 @@
-const pool = require('../config/db');
 const appointment_model=require('../model/appointment_model');
 
 async function getall (req, res) 
@@ -28,6 +27,22 @@ async function getById(req,res)
     }
 }
 
+async function getByPetId(req,res)
+{
+    try{
+        const id=req.validatedId;
+        const result=await appointment_model.findByPetId(id);
+        if(result.length===0)
+        {
+            return res.status(400).json({error:'An appointment belonging to this pet ID wasn not found'});
+        }
+        res.json(result);
+    }catch(err)
+    {
+        res.status(500).json({error:'A database error has occured'});
+    }
+}
+
 async function createApp(req,res)
 { try{
         //req.body is the data that the user sends 
@@ -47,6 +62,31 @@ async function createApp(req,res)
 
 }
 
+async function updateApp(req,res)
+{
+    try{
+        const id=req.validatedId;//validate the id format
+        const {ap_date,reason,status}=req.body;
+        
+        if(ap_date===undefined && reason === undefined && status === undefined)
+        {
+            return res.status(400).json({error:'No fields to update'});//Bad request 
+        }
+        //COALESCE() is a function that returns the first value that is not null
+        const result=await appointment_model.updateApp(ap_date,reason,status,id);
+        //full_name ?? null means that if full_name has a value use it if not full_name is null
+        
+        if(!result)
+        {
+            return res.status(404).json({error:'Appointment not found'});//request not found
+        }
+        res.json(result);
+    }catch(err)
+    {
+        res.status(500).json({error:'Database error has occured'});
+    }
+}
+
 async function deleteApp(req,res)
 {
     try{
@@ -64,4 +104,4 @@ async function deleteApp(req,res)
     }
 }
 
-module.exports={getall,getById,createApp,deleteApp};
+module.exports={getall,getById,getByPetId,createApp,updateApp,deleteApp};
