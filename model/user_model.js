@@ -8,8 +8,8 @@ async function findallUsers()
 
 async function findUserById(id)
 {
-             const result=await pool.query('SELECT user_id,full_name,email FROM "user" WHERE user_id=$1',[id]);
-             return result.rows;
+      const result=await pool.query('SELECT user_id,full_name,email FROM "user" WHERE user_id=$1',[id]);
+      return result.rows[0];
 }
 
 async function findUserByEmail(email)
@@ -67,8 +67,8 @@ async function countincorrecttries(email)
 
 async function delUser(id)
 {
-       const result=await pool.query('DELETE FROM "user" WHERE user_id=$1 RETURNING user_id',[id]);
-       return result.rows;
+      const result=await pool.query('DELETE FROM "user" WHERE user_id=$1 RETURNING user_id',[id]);
+      return result.rows;
 }
 
 module.exports={findallUsers,findUserById,findUserByEmail,createUser,findPassById,updatePass,updateUser,saveChangedPass,findResetUser,resetPass,countincorrecttries,delUser};

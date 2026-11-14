@@ -1,13 +1,13 @@
 const bcrypt = require('bcryptjs');//its for hashed password
-const user_model=require('../model/user_model');
-const crypto=require('crypto');
+const user_model = require('../model/user_model');
+const crypto = require('crypto');
 
 async function getall (req, res) 
- {
+{
   try{
     //pool.query is to send SQL query to PostgreSql
     const users=await user_model.findallUsers();
-    res.json(users);//send as a response all the users retreived
+    res.json(users);//send as a response all the users retrieved
 }catch(err)
 {
     console.error(err);
@@ -34,13 +34,13 @@ async function login(req,res)
 {
     try{
         const {email,password}=req.body;
-        if(!email||!password)
+        if(!email||!password)//if either email or pass or both are missing
         {
             return res.status(400).json({error:'Missing fields'});
         }
         const log=await user_model.findUserByEmail(email);
 
-        if(log.length===0)
+        if(log.length===0)//if no user with this email were found
         {
             return res.status(401).json({error:'Invalid email or password'});
         }
@@ -50,12 +50,27 @@ async function login(req,res)
         {
             return res.status(401).json({error:'Invalid email or password'});
         }
+        //req.session.regenerate() creates a new session ID after a successful login
+        req.session.regenerate((err) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({error: 'Session error'});
+    }
+    //Store the user's information in the session
+    req.session.user_id = user.user_id;//associate the session id with the user id that is in the database 
+    req.session.role = user.role;
+    req.session.save((err) => {
+       if(err){console.error(err);
+    return res.status(500).json({error:'Session error'});
+       }
         res.status(200).json({message:'Login successfully',
             user_id:user.user_id,
             full_name:user.full_name,
             email:user.email,
             role:user.role
         });
+    });
+});
     }catch(err)
     {
         console.error(err);
@@ -262,4 +277,4 @@ async function deleteUser(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
-module.exports={getall, getById, login, create,changePass,forgotPass,resetPass, update, deleteUser};
+module.exports={getall, getById, login, create, changePass, forgotPass, resetPass, update, deleteUser};
