@@ -1,14 +1,26 @@
 const pool=require('../config/db');
 
-async function findall()
+async function findall(user_id)
 {
-    const med = await pool.query(`SELECT med_id, med_name, dosage, times_per_day, start_date, end_date,dosage_unit, p_id FROM "medication"`);
+    const med = await pool.query(`SELECT m.med_id, m.med_name, m.dosage, m.times_per_day, TO_CHAR(m.start_date,'YYYY-MM-DD') AS start_date, TO_CHAR(m.end_date,'YYYY-MM-DD') AS end_date,m.dosage_unit,m.p_id FROM "medication" m JOIN "pets" p ON m.p_id=p.p_id WHERE p.user_id=$1`,[user_id]);
     return med.rows; 
 }
-async function findById(id)
+async function findById(id,user_id)
 {
-    const med=await pool.query(`SELECT med_id, med_name, dosage, times_per_day, start_date, end_date,dosage_unit, p_id FROM "medication" WHERE med_id=$1`,[id])
+    const med=await pool.query(`SELECT m.med_id,m.med_name,m.dosage,m.times_per_day,TO_CHAR(m.start_date,'YYYY-MM-DD') AS start_date, TO_CHAR(m.end_date,'YYYY-MM-DD')AS end_date,m.dosage_unit,m.p_id FROM "medication" m JOIN "pets" p ON m.p_id=p.p_id WHERE m.med_id=$1 AND p.user_id=$2`,[id,user_id]);
     return med.rows[0];//because med_id is a primary key and only one medication matches it
+}
+
+async function findByPetId(id,user_id)
+{
+    const med=await pool.query(`SELECT m.med_id,m.med_name,m.dosage,m.times_per_day,TO_CHAR(m.start_date,'YYYY-MM-DD') AS start_date, TO_CHAR(m.end_date,'YYYY-MM-DD')AS end_date,m.dosage_unit,m.p_id FROM "medication" m JOIN "pets" p ON m.p_id=p.p_id WHERE p.p_id=$1 AND p.user_id=$2`,[id,user_id]);
+    return med.rows;
+}
+
+async function findByPetName(p_name,user_id)
+{
+    const med=await pool.query(`SELECT m.med_id,m.med_name,m.dosage,m.times_per_day,TO_CHAR(m.start_date,'YYYY-MM-DD') AS start_date, TO_CHAR(m.end_date,'YYYY-MM-DD')AS end_date,m.dosage_unit,m.p_id FROM "medication" m JOIN "pets" p ON m.p_id=p.p_id WHERE p.p_name=$1 AND p.user_id=$2`,[p_name,user_id]);
+    return med.rows;
 }
 
 async function createMed(med_name,dosage,times_per_day,start_date,end_date,dosage_unit,p_id)
@@ -24,10 +36,16 @@ async function updateMed(med_name,dosage,times_per_day,start_date,end_date,dosag
     return result.rows[0];
 }
 
-async function delMed(id)
+async function delMed(id,user_id)
 {
-    const del=await pool.query(`DELETE FROM "medication" WHERE med_id=$1 RETURNING med_id`,[id]);
+    //to have access on the table pets we used Using
+    const del=await pool.query(`DELETE FROM "medication" m USING "pets" p WHERE m.p_id=p.p_id AND m.med_id=$1 AND p.user_id=$2 RETURNING m.med_id`,[id,user_id]);
     return del.rows[0];
 }
+async function checkPetOwner(p_id,user_id)
+{
+    const check=await pool.query(`SELECT p_id FROM "pets" WHERE p_id=$1 AND user_id=$2`,[p_id,user_id]);
+    return check.rows[0];
+}
 
-module.exports={findall,findById,createMed,updateMed,delMed};
+module.exports={findall,findById,findByPetId,findByPetName,createMed,updateMed,delMed,checkPetOwner};

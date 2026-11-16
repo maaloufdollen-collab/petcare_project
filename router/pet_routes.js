@@ -8,6 +8,8 @@ const requireRole=require('../middlewares/requireRole.js');
 const petController= require('../controllers/controller_pet.js');
 const validateId=require('../middlewares/validateId');
 
+router.use(requireAuth);
+
 router.get('/', petController.getall);
 router.get('/name',petController.getByname);
 router.get('/user/id/:id',validateId,petController.getByUser);
@@ -16,7 +18,7 @@ router.get('/user/name/:full_name',petController.getByuserName);
 router.get('/:id/age',validateId,petController.calculateAge);
 router.get('/:id/life-stage',validateId,petController.PetLifeStage);
 
-router.post("/",requireAuth,petController.create);
+router.post("/",petController.create);
 
 router.patch("/:id",validateId,petController.update);
 

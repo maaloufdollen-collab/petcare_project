@@ -4,7 +4,8 @@ async function getall (req, res)
  {
   try{
     //pool.query is to send SQL query to PostgreSql
-    const pets=await pet_model.findall();
+    const user_id=req.session.user_id;
+    const pets=await pet_model.findall(user_id);
     res.json(pets);//send as a response all the pets retrieved
 }catch(err)
 {
@@ -16,7 +17,13 @@ async function getByUser(req,res)
 {
     try{
         const id=req.validatedId;
-        const result= await pet_model.findPetsByUser(id);
+        const user_id=req.session.user_id;
+
+        if(id!=Number(user_id))//the id is different then the user who logged in
+        {
+            return res.status(403).json({error:'Access denied'});
+        }
+        const result= await pet_model.findPetsByUser(id,user_id);
         res.json(result);
     }catch(err){
         res.status(500).json({error:'A database error occured'});
@@ -27,7 +34,9 @@ async function getById(req,res)
 {
     try{
         const id=req.validatedId;
-        const result=await pet_model.findPetById(id);
+        const user_id=req.session.user_id;
+
+        const result=await pet_model.findPetById(id,user_id);
         if(!result)//no id found
         {
             return res.status(404).json({error:'Pet not found'});
@@ -42,13 +51,14 @@ async function getByname(req,res)
 {
     try{
         const name=req.query.name;
+        const user_id=req.session.user_id;
         if(!name||!name.trim())
         {
             return res.status(400).json({error:'Pet name is required'});
         }
 
-        const result=await pet_model.findPetByName(name.trim());
-        if(result.length===0)
+        const result=await pet_model.findPetByName(name.trim(),user_id);
+        if(!result)
         {
             return res.status(404).json({error:'Pet not found'});
         }
@@ -63,7 +73,9 @@ async function getByuserName(req,res)
 {
     try{
         const name=req.params.full_name;
-        const result=await pet_model.findPetByUserName(name);
+        const user_id=req.session.user_id;
+
+        const result=await pet_model.findPetByUserName(name,user_id);
         if(result.length===0)//no pets found
         {
             return res.status(404).json({error:'Pet not found'});
@@ -79,8 +91,9 @@ async function create(req,res) {
     try{
         //req.body is the data that the user sends 
         //here we are assigning what the user sends to each parameter
-        const {p_name,breed,species,birthday,gender,weight,user_id}=req.body;
-        if(!p_name||!breed||!species||!birthday||!gender||!weight||!user_id)//if the user didnt enter one parameter
+        const user_id=req.session.user_id;
+        const {p_name,breed,species,birthday,gender,weight}=req.body;
+        if(!p_name||!breed||!species||!birthday||!gender||weight==null)//if the user didnt enter one parameter
         {
             return res.status(400).json({error:'Missing fields'});
         }
@@ -97,6 +110,7 @@ async function update(req,res)
 {
     try{
         const id=req.validatedId;//validate the id format
+        const user_id=req.session.user_id;
         const {p_name,breed,species,birthday,gender,weight}=req.body;
 
         //what entered is undefined
@@ -105,7 +119,7 @@ async function update(req,res)
             return res.status(400).json({error:'No fields to update'});
         }
         //COALESCE() is a function that returns the first value that is not null
-        const result=await pet_model.updatePet(p_name,breed,species,birthday,gender,weight,id);
+        const result=await pet_model.updatePet(p_name,breed,species,birthday,gender,weight,id,user_id);
         //p_name ?? null => that if p_name has a value use this value if not its equal to null
 
         if(!result)
@@ -123,11 +137,12 @@ async function calculateAge(req,res)
 {
     try{
         const id=req.validatedId;
-        const result=await pet_model.calculatePetAge(id);
+        const user_id=req.session.user_id;
+        const result=await pet_model.calculatePetAge(id,user_id);
         
-        if(result.length===0)
+        if(!result)
         {
-            res.status(404).json({error:'Pet not found'});
+           return res.status(404).json({error:'Pet not found'});
         }
 
         res.json(result);
@@ -141,11 +156,13 @@ async function PetLifeStage(req,res)
 {
     try{
         const id=req.validatedId;
-        const pet=await pet_model.findPetLifeStage(id);
+        const user_id=req.session.user_id;
+
+        const pet=await pet_model.findPetLifeStage(id,user_id);
 
         if(!pet)
         {
-            res.status(404).json({error:'Pet not found'});
+           return res.status(404).json({error:'Pet not found'});
         }
 
         const age=pet.age;
@@ -182,7 +199,9 @@ async function deletePet(req,res)
 {
     try{
         const id=req.validatedId;
-        const result=await pet_model.delPet(id);
+        const user_id=req.session.user_id;
+
+        const result=await pet_model.delPet(id,user_id);
         if(result.length===0)
         {
             return res.status(404).json({error:'Pet not found'});
