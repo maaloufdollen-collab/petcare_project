@@ -3,6 +3,9 @@ const express = require('express');
 const router = express.Router();
 const vaccinationController = require('../controllers/controller_vaccination');
 const validateId = require('../middlewares/validateId');
+const requireAuth = require('../middlewares/requireAuthenticate.js');
+
+router.use(requireAuth);
 
 router.get('/', vaccinationController.getall);
 router.get('/pet/id/:id', validateId, vaccinationController.getByPet);

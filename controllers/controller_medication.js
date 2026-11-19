@@ -12,6 +12,7 @@ async function getall(req,res)
         res.status(500).json({error:'A database error occured'});
     }
 }
+
 async function getById(req,res)
 {
     try{

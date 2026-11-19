@@ -27,7 +27,7 @@ app.use('/pet', petRoutes);
 app.use('/vaccination', vaccinationRoutes);
 app.use('/appointment', appointmentRoutes);
 app.use('/feeding_schedule', feedingRoutes);
-app.use('/medication',medicationRoutes);
+app.use('/medication', medicationRoutes);
 
 // Express's own catch-all for anything that didn't match a route above
 app.use((req, res) => {

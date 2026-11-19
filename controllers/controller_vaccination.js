@@ -3,8 +3,8 @@ const vacc_model=require('../model/vaccination_model');
 async function getall(req, res)
 {
     try{
-        //pool.query is to send SQL query to PostgreSql
-        const vaccinations = await vacc_model.findAll();
+        const user_id = req.session.user_id;
+        const vaccinations = await vacc_model.findAll(user_id);
         res.json(vaccinations); //send as a response all the vaccinations retrieved
     }catch(err){
         res.status(500).json({error:'A database error occured'});
@@ -15,7 +15,12 @@ async function getByPet(req, res)
 {
     try{
         const id = req.validatedId;
-        const result = await vacc_model.findByPetId(id);
+        const user_id = req.session.user_id;
+        const result = await vacc_model.findByPetId(id, user_id);
+        if(result.length===0)
+        {
+            return res.status(404).json({error:'Vaccination belonging to this pet was not found'});
+        }
         res.json(result); //to show all vaccinations of a certain pet using its id
     }catch(err){
         res.status(500).json({error:'A database error occurred'});
@@ -26,7 +31,8 @@ async function getById(req,res)
 {
     try{
         const id = req.validatedId;
-        const result = await vacc_model.findByVaccId(id);
+        const user_id = req.session.user_id;
+        const result = await vacc_model.findByVaccId(id, user_id);
         if(!result) //no id found
         {
             return res.status(404).json({error:'Vaccination not found'});
@@ -41,10 +47,11 @@ async function getBypetName(req,res)
 {
     try{
         const name = req.params.p_name;
-        const result = await vacc_model.findByPetName(name);
+        const user_id = req.session.user_id;
+        const result = await vacc_model.findByPetName(name, user_id);
         if(result.length===0) //no vaccinations found
         {
-            return res.status(404).json({error:'Vaccination not found'});
+            return res.status(404).json({error:'Vaccination belonging to this pet was not found'});
         }
         res.json(result); //to show all vaccinations of a certain pet using its name
     }catch(err){
@@ -58,12 +65,19 @@ async function create(req,res)
         //req.body is the data that the user sends 
         //here we are assigning what the user sends to each parameter
         const {vac_name, date_given, next_vaccine_date, p_id} = req.body;
+        const user_id = req.session.user_id;
         if(!vac_name || !date_given || !next_vaccine_date || !p_id) //if the user didnt enter one parameter
         {
             return res.status(400).json({error:'Missing fields'});
         }
+        //check if the pet belongs to the logged-in user
+        const pet = await vacc_model.checkPetOwner(p_id, user_id);
+        if(!pet)
+        {
+            return res.status(404).json({error:'Pet was not found'});
+        }
         //insert in the database table what the user enters
-        const new_vaccination = await vacc_model.createVacc(vac_name,date_given,next_vaccine_date,p_id);
+        const new_vaccination = await vacc_model.createVacc(vac_name, date_given, next_vaccine_date, p_id);
         res.status(201).json(new_vaccination); //status 201 means created
     }catch(err){
         res.status(500).json({error:'A database error occured'});
@@ -74,14 +88,30 @@ async function update(req,res)
 {
     try{
         const id = req.validatedId; //validate the id format
+        const user_id = req.session.user_id;
         const {vac_name, date_given, next_vaccine_date, p_id} = req.body;
         //if what entered is undefined
         if(vac_name===undefined && date_given===undefined && next_vaccine_date===undefined && p_id===undefined)
         {
             return res.status(400).json({error:'No fields to update'});
         }
+        //check if the vaccination belongs to the logged-in user
+        const vaccination = await vacc_model.findByVaccId(id, user_id);
+        if(!vaccination)
+        {
+            return res.status(404).json({error:'Vaccination was not found'});
+        }
+        if(p_id !== undefined) //if the user entered a pet id
+        {
+            //check if the pet belongs to the logged-in user
+            const pet = await vacc_model.checkPetOwner(p_id, user_id);
+            if(!pet)
+            {
+                return res.status(404).json({error:'Pet was not found'});
+            }
+        }
         //COALESCE() is a function that returns the first value that is not null
-        const result = await vacc_model.updateVacc(vac_name,date_given,next_vaccine_date,p_id,id);
+        const result = await vacc_model.updateVacc(vac_name, date_given, next_vaccine_date, p_id, id);
         if(!result)
         {
             return res.status(404).json({error:'Vaccination not found'});
@@ -96,8 +126,9 @@ async function deleteVaccination(req,res)
 {
     try{
         const id = req.validatedId;
-        const result = await vacc_model.delVacc(id);
-        if(result.length===0)
+        const user_id = req.session.user_id;
+        const result = await vacc_model.delVacc(id, user_id);
+        if(!result)
         {
             return res.status(404).json({error:'Vaccination not found'});
         }

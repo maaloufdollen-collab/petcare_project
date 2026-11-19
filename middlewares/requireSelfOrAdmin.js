@@ -3,7 +3,7 @@ function requireSelfOrAdmin(req,res,next)
 {
     const id = req.validatedId;
 
-    if(req.session.role === 'admin' ||req.session.user_id === id)
+    if(req.session.role === 'admin' || req.session.user_id === id)
     {
         return next();
     }
