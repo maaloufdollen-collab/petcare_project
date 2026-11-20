@@ -20,8 +20,8 @@ async function findByVaccId(id, user_id)
 
 async function findByPetName(name, user_id)
 {
-    const result = await pool.query(`SELECT v.v_id, v.vac_name, TO_CHAR(v.date_given,'YYYY-MM-DD') AS date_given, TO_CHAR(v.next_vaccine_date,'YYYY-MM-DD') AS next_vaccine_date, v.p_id FROM "vaccination" v JOIN "pets" p ON v.p_id = p.p_id WHERE p.p_name=$1 AND p.user_id=$2`, [name, user_id]);
-    return result.rows;
+     const result = await pool.query(`SELECT v.v_id, v.vac_name, TO_CHAR(v.date_given,'YYYY-MM-DD') AS date_given, TO_CHAR(v.next_vaccine_date,'YYYY-MM-DD') AS next_vaccine_date, v.p_id FROM "vaccination" v JOIN "pets" p ON v.p_id = p.p_id WHERE p.p_name=$1 AND p.user_id=$2`, [name, user_id]);
+     return result.rows;
 }
 
 async function createVacc(vac_name, date_given, next_vaccine_date, p_id)
