@@ -1,0 +1,269 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: #51456a;
+    background: #f3edff;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 24px;
+    gap: 24px;
+}
+
+.welcome-panel {
+    background: linear-gradient(145deg, #ffd9dc, #ffeac4);
+    border-radius: 35px;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-panel::before {
+    content: "🐾";
+    position: absolute;
+    top: 80px;
+    right: 40px;
+    font-size: 90px;
+    opacity: 0.2;
+    transform: rotate(25deg);
+}
+
+.welcome-panel::after {
+    content: "✿";
+    position: absolute;
+    bottom: 70px;
+    left: 35px;
+    font-size: 100px;
+    color: #ff9eaf;
+    opacity: 0.5;
+}
+
+.brand {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 23px;
+    color: #7357a5;
+    margin-bottom: 70px;
+}
+
+h1, h2 {
+    font-family: 'Quicksand', sans-serif;
+}
+
+h1 {
+    font-size: clamp(38px, 4vw, 60px);
+    line-height: 1.15;
+    color: #7357a5;
+    margin: 0 0 25px;
+}
+
+.welcome-panel p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 440px;
+}
+
+.pet-art {
+    font-size: clamp(85px, 12vw, 160px);
+    text-align: center;
+    margin: 35px 0;
+    filter: drop-shadow(0 15px 10px #d7a9aa66);
+}
+
+.welcome-note {
+    font-size: 15px;
+    font-weight: 700;
+    color: #a56d89;
+    margin-top: 25px;
+}
+
+.form-panel {
+    background: #e6ddff;
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 45px;
+    border-radius: 30px;
+    background: white;
+    box-shadow: 0 20px 55px rgba(109, 81, 155, 0.12);
+}
+
+.paw-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0bb;
+    border-radius: 24px;
+    font-size: 38px;
+    transform: rotate(-8deg);
+}
+
+h2 {
+    text-align: center;
+    font-size: 34px;
+    color: #7658b1;
+    margin: 25px 0 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #9c91ad;
+    margin-bottom: 35px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 20px 0 9px;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #e8dfff;
+    border-radius: 15px;
+    background: #fbf9ff;
+    outline: none;
+    font: inherit;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #aa8ee8;
+    box-shadow: 0 0 0 4px #e9dfff;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin: 14px 0 25px;
+    color: #8a6bc7;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    background: #9adfc4;
+    color: #315b50;
+    border: none;
+    border-radius: 15px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #70bda2;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #81d5b5;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #70bda2;
+}
+
+.switch-page {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+.switch-page a {
+    color: #8d65c8;
+    font-weight: 700;
+}
+
+.error-message {
+    color: #cf4765;
+    font-size: 14px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .welcome-panel {
+        padding: 35px;
+        text-align: center;
+    }
+
+    .brand {
+        margin-bottom: 30px;
+    }
+
+    .welcome-panel p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .pet-art {
+        font-size: 90px;
+    }
+
+    .form-panel {
+        padding: 20px;
+    }
+
+    .form-card {
+        padding: 32px 24px;
+    }
+}
+
+/* Signup page adjustments */
+
+.form-card {
+    max-width: 500px;
+}
+
+.form-card input {
+    margin-bottom: 5px;
+}
+
+.form-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.error-message:not(:empty) {
+    background: #ffe4e8;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 18px 0;
+}

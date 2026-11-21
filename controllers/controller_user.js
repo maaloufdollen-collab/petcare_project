@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');//its for hashed password
 const user_model = require('../model/user_model');
+const pet_model=require('../model/pet_model');
 const crypto = require('crypto');
 
 async function getall (req, res) 
@@ -30,73 +31,25 @@ async function getById(req,res)
     }
 }
 
-async function login(req,res)
-{
-    try{
-        const {email,password}=req.body;
-        if(!email||!password)//if either email or pass or both are missing
-        {
-            return res.status(400).json({error:'Missing fields'});
-        }
-        const log=await user_model.findUserByEmail(email);
+// async function create(req,res) {
+//     try{
+//         //req.body is the data that the user sends 
+//         //here we are assigning what the user sends to each parameter
+//         const {full_name,email,password}=req.body;
+//         if(!full_name||!email||!password)
+//         {
+//             return res.status(400).json({error:'Missing fields'});
+//         }
+//          const password_hash = await bcrypt.hash(password, 12);//to hash saved password
 
-        if(log.length===0)//if no user with this email were found
-        {
-            return res.status(401).json({error:'Invalid email or password'});
-        }
-        const user=log[0];
-        const match=await bcrypt.compare(password,user.password_hash);
-        if(!match)
-        {
-            return res.status(401).json({error:'Invalid email or password'});
-        }
-        //req.session.regenerate() creates a new session ID after a successful login
-        req.session.regenerate((err) => {
-      if (err) {
-        console.error(err);
-        return res.status(500).json({error: 'Session error'});
-    }
-    //Store the user's information in the session
-    req.session.user_id = user.user_id;//associate the session id with the user id that is in the database 
-    req.session.role = user.role;
-    req.session.save((err) => {
-       if(err){console.error(err);
-    return res.status(500).json({error:'Session error'});
-       }
-        res.status(200).json({message:'Login successfully',
-            user_id:user.user_id,
-            full_name:user.full_name,
-            email:user.email,
-            role:user.role
-        });
-    });
-});
-    }catch(err)
-    {
-        console.error(err);
-        res.status(500).json({error:'A database error occured'});
-    }
-}
-
-async function create(req,res) {
-    try{
-        //req.body is the data that the user sends 
-        //here we are assigning what the user sends to each parameter
-        const {full_name,email,password}=req.body;
-        if(!full_name||!email||!password)
-        {
-            return res.status(400).json({error:'Missing fields'});
-        }
-         const password_hash = await bcrypt.hash(password, 12);//to hash saved password
-
-         //Insert in the database table what the user enters
-         const new_user=await user_model.createUser(full_name,email,password_hash);
-            res.status(201).json(new_user);//status 201=created
-    }catch(err)
-    {
-        res.status(500).json({error:'A database error occured'});
-    }
-}
+//          //Insert in the database table what the user enters
+//          const new_user=await user_model.createUser(full_name,email,password_hash);
+//             res.status(201).json(new_user);//status 201=created
+//     }catch(err)
+//     {
+//         res.status(500).json({error:'A database error occured'});
+//     }
+// }
 
 async function changePass(req,res)
 {
@@ -236,6 +189,34 @@ async function resetPass(req,res) {
     }
 }
 
+async function showDashboard(req,res)
+{
+    try
+    {
+        // Get the logged-in user's ID from the session
+        const user_id=req.session.user_id;
+        
+         // Get the logged-in user's name
+        const user = await user_model.findUserById(req.session.user_id);
+
+        
+        if(!user)
+        {
+            return res.status(404).send('User not found');
+        }
+          // Get all pets belonging to this user
+        const pets=await pet_model.findall(user_id);
+
+        res.render('dashboard',{full_name:user.full_name,pets:pets
+        });
+    }
+    catch(err)
+    {
+        console.error(err);
+        return res.status(500).send('Server error');
+    }
+}
+
 async function update(req,res)
 {
     try{
@@ -277,4 +258,4 @@ async function deleteUser(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
-module.exports={getall, getById, login, create, changePass, forgotPass, resetPass, update, deleteUser};
+module.exports={getall, getById,changePass, forgotPass, resetPass,showDashboard, update, deleteUser};

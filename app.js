@@ -1,6 +1,14 @@
 const express=require('express');
 const app = express();
+const path=require('path');
+const pool = require('./config/db');
 
+app.set('view engine','ejs');
+app.set('views',path.join(__dirname,'view'));
+
+app.use(express.static(path.join(__dirname,'public')));
+
+const requireAuth=require('./middlewares/requireAuthenticate');
 const userRoutes=require('./router/user_routes');
 const petRoutes=require('./router/pet_routes');
 const vaccinationRoutes = require('./router/vaccination_routes');
@@ -19,7 +27,7 @@ app.use(session({
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true,sameSite: 'lax',secure: process.env.NODE_ENV === 'production', maxAge: 24 * 60 * 60 * 1000}
+    cookie: {httpOnly: true,sameSite: 'lax',secure: process.env.NODE_ENV === 'production', maxAge: 24 * 60 * 60 * 1000}
 }));
 
 app.use('/user', userRoutes);
@@ -29,6 +37,18 @@ app.use('/appointment', appointmentRoutes);
 app.use('/feeding_schedule', feedingRoutes);
 app.use('/medication', medicationRoutes);
 
+app.get('/login',(req,res)=>{
+     res.render('login');
+    });
+
+app.get('/signup',(req,res)=>{
+    res.render('signup');
+});
+
+app.get('/dashboard',requireAuth,(req,res)=>{
+    res.render('dashboard',{full_name: 'Pet Lover'
+    });
+});
 // Express's own catch-all for anything that didn't match a route above
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });

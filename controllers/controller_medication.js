@@ -108,7 +108,7 @@ async function updateMed(req,res) {
         {
           return res.status(400).json({error:'No fields to update'});
         }
-        //Checks if the medication belongs to the logged in user
+        //Checks if the medication belongs to the pet whom owner logged in 
         const medication=await medication_model.findById(id,user_id);
         if(!medication)
         {
@@ -122,8 +122,9 @@ async function updateMed(req,res) {
                 return res.status(404).json({error:'Pet not found'});
             }
         }
-        //COALESCE() is a function that returns the first value that is not null
+        
         const result = await medication_model.updateMed(med_name, dosage, times_per_day, start_date,end_date,dosage_unit, p_id, id);
+        //we check if the update updated the medication for eg if i deleted the medication 10 then i forgot and wanted to update something about medication 10
         if(!result)
         {
           return res.status(404).json({error:'Medication not found'});

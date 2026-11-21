@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Pet Care Manager</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+    <main class="auth-container">
+        <section class="welcome-panel">
+            <div class="brand">🐾 Pet Care Manager</div>
+            <h1>Every paw deserves a little love.</h1>
+            <p>
+                Keep your furry friends healthy, happy,
+                and cared for—all in one cozy place.
+            </p>
+            <div class="pet-art">🐶 🐱</div>
+            <div class="welcome-note">Made with love for little paws ♡</div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-card">
+                <div class="paw-icon">🐾</div>
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Your furry friends missed you.</p>
+
+                <form id="loginForm">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email"
+                           placeholder="you@example.com" required>
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                           placeholder="Enter your password" required>
+
+                    <a href="#" class="forgot">Forgot password?</a>
+
+                    <p id="errorMessage" class="error-message"
+                       role="alert"></p>
+
+                    <button type="submit">Log In 🐾</button>
+                </form>
+
+                <p class="switch-page">
+                    New to our family?
+                    <a href="/signup">Create an account</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('loginForm')
+        .addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const errorMessage =
+                document.getElementById('errorMessage');
+
+            errorMessage.textContent = '';
+
+            try {
+                const response = await fetch('/user/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    errorMessage.textContent =
+                        data.error || 'Login failed';
+                    return;
+                }
+
+                window.location.href = '/user/dashboard';
+
+            } catch (err) {
+                errorMessage.textContent =
+                    'Unable to connect. Please try again.';
+            }
+        });
+    </script>
+</body>
+</html>

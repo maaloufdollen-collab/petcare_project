@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Pet Care Manager</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+
+<body>
+    <main class="auth-container">
+
+        <!-- LEFT SIDE -->
+        <section class="welcome-panel">
+            <div class="brand">🐾 Pet Care Manager</div>
+
+            <h1>Join our little pet family!</h1>
+
+            <p>
+                Every great pet adventure starts here.
+                Create an account and give your furry
+                friends the care they deserve.
+            </p>
+
+            <div class="pet-art">🐕 🐈 🐇</div>
+
+            <div class="welcome-note">
+                Little paws, big love ♡
+            </div>
+        </section>
+
+        <!-- RIGHT SIDE -->
+        <section class="form-panel">
+            <div class="form-card">
+
+                <div class="paw-icon">🐾</div>
+
+                <h2>Let's Get Started!</h2>
+
+                <p class="subtitle">
+                    Your pet care journey begins here.
+                </p>
+
+                <form id="signupForm">
+
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="At least 8 characters"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Repeat your password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <p
+                        id="errorMessage"
+                        class="error-message"
+                        role="alert"
+                    ></p>
+
+                    <button type="submit" id="signupButton">
+                        Create My Account 🐾
+                    </button>
+
+                </form>
+
+                <p class="switch-page">
+                    Already part of our family?
+                    <a href="/login">Log In</a>
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('signupForm')
+        .addEventListener('submit', async (e) => {
+
+            e.preventDefault();
+
+            const full_name =
+                document.getElementById('full_name').value.trim();
+
+            const email =
+                document.getElementById('email').value.trim();
+
+            const password =
+                document.getElementById('password').value;
+
+            const confirmPassword =
+                document.getElementById('confirmPassword').value;
+
+            const errorMessage =
+                document.getElementById('errorMessage');
+
+            const signupButton =
+                document.getElementById('signupButton');
+
+            errorMessage.textContent = '';
+
+            // Check that passwords match
+            if (password !== confirmPassword) {
+                errorMessage.textContent =
+                    'Oops! Your passwords do not match.';
+                return;
+            }
+
+            signupButton.disabled = true;
+            signupButton.textContent = 'Creating account...';
+
+            try {
+                const response = await fetch('/user', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        full_name,
+                        email,
+                        password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    errorMessage.textContent =
+                        data.error || 'Signup failed.';
+                    return;
+                }
+
+                // Account created successfully
+                window.location.href = '/login';
+
+            } catch (err) {
+                errorMessage.textContent =
+                    'Something went wrong. Please try again.';
+            } finally {
+                signupButton.disabled = false;
+                signupButton.textContent =
+                    'Create My Account 🐾';
+            }
+        });
+    </script>
+
+</body>
+</html>

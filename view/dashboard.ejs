@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Pet Care Manager</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🐾 Pet Care</h2>
+
+        <nav>
+            <a href="/user/dashboard" class="active">🏠 Dashboard</a>
+            <a href="/user/dashboard#pets">🐶 My Pets</a>
+            <a href="/user/dashboard#appointments">📅 Appointments</a>
+            <a href="/user/dashboard#vaccinations">💉 Vaccinations</a>
+            <a href="/user/dashboard#medications">💊 Medications</a>
+        </nav>
+
+        <button id="logoutButton" class="logout">
+            🚪 Log Out
+        </button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PET CARE SPACE ✨</p>
+                <h1>Welcome back, <%= full_name %>! 🐾</h1>
+                <p>Let's make today a pawsome day.</p>
+            </div>
+
+            <div class="avatar">🐱</div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats">
+            <div class="stat-card pink">
+                <div class="stat-icon">🐕</div>
+                <h3>My Pets</h3>
+                <p>Your furry family</p>
+            </div>
+
+            <div class="stat-card yellow">
+                <div class="stat-icon">📅</div>
+                <h3>Appointments</h3>
+                <p>Stay on schedule</p>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon">💉</div>
+                <h3>Vaccinations</h3>
+                <p>Keep them protected</p>
+            </div>
+
+            <div class="stat-card purple">
+                <div class="stat-icon">💊</div>
+                <h3>Medications</h3>
+                <p>Care made simple</p>
+            </div>
+        </section>
+
+        <!-- PETS SECTION -->
+        <section id="pets" class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h2>🐾 My Lovely Pets</h2>
+                    <p>Your furry friends, all in one place.</p>
+                </div>
+                <button class="add-button" disabled>
+                    + Add Pet (Coming Soon)
+                </button>
+            </div>
+
+<% if(pets.length === 0) { %>
+
+    <div class="pet-placeholder">
+        <span>🐶 🐱 🐰</span>
+        <h3>No pets added yet!</h3>
+        <p>Your furry friends will appear here.</p>
+    </div>
+
+<% } else { %>
+
+    <div class="pets-grid">
+
+        <% pets.forEach(pet => { %>
+
+            <div class="pet-card">
+
+                <div class="pet-emoji">
+                    <% if(pet.species.toLowerCase() === 'dog') { %>
+                        🐶
+                    <% } else if(pet.species.toLowerCase() === 'cat') { %>
+                        🐱
+                    <% } else if(pet.species.toLowerCase() === 'rabbit') { %>
+                        🐰
+                    <% } else { %>
+                        🐾
+                    <% } %>
+                </div>
+
+                <h3><%= pet.p_name %></h3>
+
+                <p><strong>Species:</strong> <%= pet.species %></p>
+
+                <p><strong>Breed:</strong> <%= pet.breed %></p>
+
+                <p><strong>Birthday:</strong> <%= pet.birthday %></p>
+
+                <p><strong>Gender:</strong> <%= pet.gender %></p>
+
+                <p><strong>Weight:</strong> <%= pet.weight %> kg</p>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+<% } %>
+
+            
+        </section>
+
+        <!-- UPCOMING FEATURES -->
+        <div class="feature-grid">
+
+            <section id="appointments" class="content-card">
+                <h2>📅 Appointments</h2>
+                <p>Manage upcoming veterinary visits.</p>
+                <div class="feature-placeholder">
+                    Appointment list coming soon!
+                </div>
+            </section>
+
+            <section id="vaccinations" class="content-card">
+                <h2>💉 Vaccinations</h2>
+                <p>Track your pets' vaccinations.</p>
+                <div class="feature-placeholder">
+                    Vaccination tracker coming soon!
+                </div>
+            </section>
+
+            <section id="medications" class="content-card">
+                <h2>💊 Medications</h2>
+                <p>Stay on top of medication schedules.</p>
+                <div class="feature-placeholder">
+                    Medication tracker coming soon!
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+    document.getElementById('logoutButton')
+    .addEventListener('click', async () => {
+        try {
+            const response = await fetch('/user/logout', {
+                method: 'POST',
+                credentials: 'same-origin'
+            });
+
+            if (response.ok) {
+                window.location.href = '/login';
+            } else {
+                alert('Logout failed. Please try again.');
+            }
+        } catch (err) {
+            alert('Unable to log out.');
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -15,7 +15,7 @@ async function findUserById(id)
 async function findUserByEmail(email)
 {
       const log=await pool.query('SELECT * FROM "user" WHERE email=$1',[email]);
-      return log.rows;
+      return log.rows[0];
 }
 
 async function createUser(full_name,email,password_hash)
