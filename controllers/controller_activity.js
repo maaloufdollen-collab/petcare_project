@@ -70,6 +70,10 @@ async function create(req,res)
         {
             return res.status(400).json({error:'Missing fields'});
         }
+        if(!Number.isInteger(duration)||duration<=0)
+        {
+            return res.status(400).json({error:'Invalid duration'});
+        }
         //check if the pet belongs to the logged-in user
         const pet = await activity_model.checkPetOwner(p_id, user_id);
         if(!pet)
@@ -94,6 +98,10 @@ async function update(req,res)
         if(act_type===undefined && act_date===undefined && act_time===undefined && duration===undefined && p_id===undefined)
         {
             return res.status(400).json({error:'No fields to update'});
+        }
+        if(duration!==undefined&&(!Number.isInteger(duration)||duration<=0))
+        {
+            return res.status(400).json({error:'Invalid duration'});
         }
         //check if the activity belongs to the logged-in user
         const activity = await activity_model.findByActId(id, user_id);

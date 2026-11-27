@@ -70,6 +70,10 @@ async function create(req,res)
         {
             return res.status(400).json({error:'Missing fields'});
         }
+        if(!['Mild','Moderate','Severe'].includes(severity))
+        {
+            return res.status(400).json({error:'Invalid severity'});
+        }
         //check if the pet belongs to the logged-in user
         const pet = await allergy_model.checkPetOwner(p_id, user_id);
         if(!pet)
@@ -94,6 +98,10 @@ async function update(req,res)
         if(al_name===undefined && al_type===undefined && severity===undefined && p_id===undefined)
         {
             return res.status(400).json({error:'No fields to update'});
+        }
+        if(severity!==undefined && !['Mild','Moderate','Severe'].includes(severity))
+        {
+            return res.status(400).json({error:'Invalid Severity'});
         }
         //check if the allergy belongs to the logged-in user
         const allergy = await allergy_model.findByAlId(id, user_id);
