@@ -16,11 +16,12 @@ async function getByPet(req, res)
     try{
         const id = req.validatedId;
         const user_id = req.session.user_id;
-        const result = await vacc_model.findByPetId(id, user_id);
-        if(result.length===0)
+        const pet=await vacc_model.checkPetOwner(id,user_id);
+        if(!pet)
         {
-            return res.status(404).json({error:'Vaccination belonging to this pet was not found'});
+            return res.status(404).json({error:'Pet not found'});
         }
+        const result = await vacc_model.findByPetId(id, user_id);
         res.json(result); //to show all vaccinations of a certain pet using its id
     }catch(err){
         res.status(500).json({error:'A database error occurred'});

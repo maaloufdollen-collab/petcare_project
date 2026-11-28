@@ -1,0 +1,782 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f3ff;
+    color: #54466d;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.profile-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #e5d9ff;
+    color: #7353a5;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(115, 83, 165, 0.08);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.pet-avatar {
+    width: 110px;
+    height: 110px;
+    background: #fff3e6;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.pet-heading h1 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 36px;
+    color: #7353a5;
+    margin: 0;
+}
+
+.pet-heading p {
+    color: #978ca5;
+    margin: 8px 0 15px;
+}
+
+.species-tag {
+    display: inline-block;
+    background: #c9f0df;
+    color: #315b50;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+/* PET INFORMATION */
+
+.pet-information {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-box {
+    padding: 20px;
+    border-radius: 18px;
+}
+
+.info-box h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.info-box p {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.birthday-box {
+    background: #f0e7ff;
+}
+
+.gender-box {
+    background: #ffdce5;
+}
+
+.weight-box {
+    background: #e5f7ed;
+}
+
+/* PET CARE SECTIONS */
+
+.section-title {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 35px 0 20px;
+}
+
+.care-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.care-card {
+    padding: 25px;
+    border-radius: 22px;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(115, 83, 165, 0.05);
+}
+
+.care-card:hover {
+    transform: translateY(-5px);
+}
+
+.care-card span {
+    font-size: 35px;
+}
+
+.care-card h3 {
+    font-family: 'Quicksand', sans-serif;
+    margin: 15px 0 8px;
+}
+
+.care-card p {
+    font-size: 14px;
+    margin: 0;
+    color: #655776;
+}
+
+.appointments {
+    background: #fff0bb;
+}
+
+.vaccinations {
+    background: #c9f0df;
+}
+
+.medications {
+    background: #e1d7ff;
+}
+
+.allergies {
+    background: #ffdce5;
+}
+
+.feeding {
+    background: #fff3e6;
+}
+
+.activities {
+    background: #e5f7ed;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .care-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pet-information {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .profile-container {
+        padding: 20px;
+    }
+
+    .care-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+a.care-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+#appointmentsCard {
+    cursor: pointer;
+}
+
+/* APPOINTMENT SECTION */
+
+#appointmentsSection {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(115, 83, 165, 0.08);
+}
+
+#appointmentsSection h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin-top: 0;
+}
+
+#appointmentsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.appointment-card {
+    background: #fff8e1;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.appointment-card h3 {
+    color: #7353a5;
+    margin-top: 0;
+    text-transform: capitalize;
+}
+
+.appointment-card p {
+    font-size: 14px;
+}
+
+.appointment-status {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    background: #e5d9ff;
+}
+
+.appointment-status.completed {
+    background: #c9f0df;
+    color: #315b50;
+}
+
+.appointment-status.scheduled {
+    background: #fff0bb;
+    color: #8a7025;
+}
+
+.appointment-status.cancelled {
+    background: #ffdce5;
+    color: #9d4568;
+}
+
+/* APPOINTMENT BUTTON */
+
+.appointment-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.add-button {
+    background: #9adfc4;
+    color: #315b50;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: #82d3b4;
+}
+
+/* APPOINTMENT MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 35, 75, 0.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-heading h2 {
+    color: #7353a5;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.close-button {
+    background: #f0e7ff;
+    color: #7353a5;
+    border: none;
+    border-radius: 12px;
+    width: 35px;
+    height: 35px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#appointmentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#appointmentForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#appointmentForm input,
+#appointmentForm select {
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    width: 100%;
+}
+
+.form-error {
+    color: #c94b65;
+    font-size: 14px;
+}
+.appointment-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.edit-button {
+    flex: 1;
+    background: #e5d9ff;
+    color: #7353a5;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-button:hover {
+    background: #d5c2fa;
+    transform: translateY(-2px);
+}
+.delete-button {
+    flex: 1;
+    background: #ffced9;
+    color: #9d4568;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+    background: #ffb5c8;
+    transform: translateY(-2px);
+}
+/* ========================================
+   VACCINATIONS SECTION
+======================================== */
+
+#vaccinationsCard {
+    cursor: pointer;
+}
+
+#vaccinationsSection {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(115,83,165,.08);
+}
+
+#vaccinationsSection h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+}
+
+#vaccinationsList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(280px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+
+/* VACCINATION CARD */
+
+.vaccination-card {
+    background: #e5f7ed;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.vaccination-card h3 {
+    color: #315b50;
+    margin-top: 0;
+    text-transform: capitalize;
+}
+
+.vaccination-card p {
+    font-size: 14px;
+    color: #54466d;
+}
+
+
+/* VACCINATION FORM */
+
+#vaccinationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#vaccinationForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#vaccinationForm input {
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    width: 100%;
+}
+
+#vaccinationForm input:focus {
+    outline: none;
+    border-color: #a58ad8;
+}
+/* ========================================
+   MEDICATIONS SECTION
+======================================== */
+
+#medicationsCard {
+    cursor: pointer;
+}
+
+#medicationsSection {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(115,83,165,.08);
+}
+
+#medicationsSection h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+}
+
+#medicationsList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(280px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+
+/* MEDICATION CARD */
+
+.medication-card {
+    background: #f0e7ff;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.medication-card h3 {
+    color: #7353a5;
+    margin-top: 0;
+    text-transform: capitalize;
+}
+
+.medication-card p {
+    font-size: 14px;
+    color: #54466d;
+}
+
+
+/* MEDICATION FORM */
+
+#medicationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#medicationForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#medicationForm input {
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    width: 100%;
+}
+
+#medicationForm input:focus {
+    outline: none;
+    border-color: #a58ad8;
+}
+
+/* ========================================
+   ALLERGIES SECTION
+======================================== */
+
+#allergiesCard {
+    cursor: pointer;
+}
+
+#allergiesSection {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(115,83,165,.08);
+}
+
+#allergiesSection h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+}
+
+#allergiesList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(280px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+
+/* ALLERGY CARD */
+
+.allergy-card {
+    background: #fff0f4;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.allergy-card h3 {
+    color: #9d4568;
+    margin-top: 0;
+    text-transform: capitalize;
+}
+
+.allergy-card p {
+    font-size: 14px;
+    color: #54466d;
+}
+
+
+/* ALLERGY SEVERITY */
+
+.allergy-severity {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+    background: #e5d9ff;
+}
+
+.allergy-severity.mild {
+    background: #c9f0df;
+    color: #315b50;
+}
+
+.allergy-severity.moderate {
+    background: #fff0bb;
+    color: #8a7025;
+}
+
+.allergy-severity.severe {
+    background: #ffb5c8;
+    color: #9d4568;
+}
+
+
+/* ALLERGY FORM */
+
+#allergyForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#allergyForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#allergyForm input,
+#allergyForm select {
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    width: 100%;
+}
+
+#allergyForm input:focus,
+#allergyForm select:focus {
+    outline: none;
+    border-color: #a58ad8;
+}
+
+
+/* DISABLED BUTTONS */
+
+.add-button:disabled,
+.delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* ========================================
+   FEEDING SCHEDULE SECTION
+======================================== */
+
+#feedingCard {
+    cursor: pointer;
+}
+
+#feedingSection {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(115,83,165,.08);
+}
+
+#feedingSection h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+}
+
+#feedingList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(280px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+
+/* FEEDING CARD */
+
+.feeding-card {
+    background: #fff3e6;
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.feeding-card h3 {
+    color: #94633f;
+    margin-top: 0;
+    text-transform: capitalize;
+}
+
+.feeding-card p {
+    font-size: 14px;
+    color: #54466d;
+}
+
+
+/* FEEDING TIME */
+
+.feeding-time {
+    display: inline-block;
+    background: #ffe2bd;
+    color: #94633f;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+
+/* FEEDING FORM */
+
+#feedingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#feedingForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#feedingForm input {
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    width: 100%;
+}
+
+#feedingForm input:focus {
+    outline: none;
+    border-color: #a58ad8;
+}

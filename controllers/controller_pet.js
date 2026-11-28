@@ -86,6 +86,24 @@ async function getByuserName(req,res)
         res.status(500).json({error:'A database error occured'});
     }
 }
+async function showProfile(req,res)
+{
+    try{
+        const id=req.validatedId;
+        const user_id=req.session.user_id;
+        const pet=await pet_model.findPetById(id,user_id);
+
+        if(!pet)
+        {
+            return res.status(404).json({error:'Pet not found'});
+        }
+        return res.json(pet);
+    }catch(err)
+    {
+        console.error(err);
+        return res.status(500).json({error:'Sevrer error'});
+    }
+}
 
 async function create(req,res) {
     try{
@@ -213,4 +231,4 @@ async function deletePet(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
-module.exports={getall, getByUser, getById,getByname, getByuserName, create, update,calculateAge,PetLifeStage,deletePet};
+module.exports={getall, getByUser, getById,getByname, getByuserName,showProfile, create, update,calculateAge,PetLifeStage,deletePet};

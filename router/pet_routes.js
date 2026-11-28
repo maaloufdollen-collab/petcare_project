@@ -17,6 +17,10 @@ router.get('/:id',validateId,petController.getById);
 router.get('/user/name/:full_name',petController.getByuserName);
 router.get('/:id/age',validateId,petController.calculateAge);
 router.get('/:id/life-stage',validateId,petController.PetLifeStage);
+router.get('/profile/:id', validateId, petController.showProfile);
+router.get('/view/:id', validateId, (req, res) => {
+res.render('pet_profile', {id: req.validatedId});
+});
 
 router.post("/",petController.create);
 

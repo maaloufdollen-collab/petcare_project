@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pet Profile</title>
+
+    <link rel="stylesheet" href="/css/pet_profile.css">
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <a href="/user/dashboard" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+    <!-- PET PROFILE -->
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <div class="pet-avatar" id="petEmoji">🐾</div>
+
+            <div class="pet-heading">
+                <h1 id="petName"></h1>
+                <p id="breed"></p>
+                <span id="species" class="species-tag"></span>
+            </div>
+
+        </div>
+
+        <div class="pet-information">
+
+            <div class="info-box birthday-box">
+                <h3>🎂 Birthday</h3>
+                <p id="birthday"></p>
+            </div>
+
+            <div class="info-box gender-box">
+                <h3>🐾 Gender</h3>
+                <p id="gender"></p>
+            </div>
+
+            <div class="info-box weight-box">
+                <h3>⚖️ Weight</h3>
+                <p id="weight"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PET CARE CARDS -->
+
+    <h2 class="section-title">Manage Pet Care</h2>
+
+    <div class="care-grid">
+
+        <div class="care-card appointments" id="appointmentsCard">
+            <span>📅</span>
+            <h3>Appointments</h3>
+            <p>Manage veterinary visits</p>
+        </div>
+
+        <div class="care-card vaccinations" id="vaccinationsCard">
+            <span>💉</span>
+            <h3>Vaccinations</h3>
+            <p>Track your pet's vaccines</p>
+        </div>
+
+        <div class="care-card medications" id="medicationsCard">
+            <span>💊</span>
+            <h3>Medications</h3>
+            <p>Manage treatments</p>
+        </div>
+
+        <div class="care-card allergies" id="allergiesCard">
+            <span>⚠️</span>
+            <h3>Allergies</h3>
+            <p>Track allergies and sensitivities</p>
+        </div>
+
+        <div class="care-card feeding" id="feedingCard">
+            <span>🍖</span>
+            <h3>Feeding Schedule</h3>
+            <p>Organize daily meals</p>
+        </div>
+
+        <div class="care-card activities">
+            <span>🎾</span>
+            <h3>Activities</h3>
+            <p>Track exercise and playtime</p>
+        </div>
+
+    </div>
+
+
+    <!-- APPOINTMENTS SECTION -->
+
+    <div id="appointmentsSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>📅 Appointments</h2>
+
+            <button id="addAppointmentButton" class="add-button">
+                + Add Appointment
+            </button>
+
+        </div>
+
+        <div id="appointmentsList"></div>
+
+    </div>
+
+
+    <!-- VACCINATIONS SECTION -->
+
+    <div id="vaccinationsSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>💉 Vaccinations</h2>
+
+            <button id="addVaccinationButton" class="add-button">
+                + Add Vaccination
+            </button>
+
+        </div>
+
+        <div id="vaccinationsList"></div>
+
+    </div>
+
+
+    <!-- MEDICATIONS SECTION -->
+
+    <div id="medicationsSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>💊 Medications</h2>
+
+            <button id="addMedicationButton" class="add-button">
+                + Add Medication
+            </button>
+
+        </div>
+
+        <div id="medicationsList"></div>
+
+    </div>
+
+
+    <!-- ALLERGIES SECTION -->
+
+    <div id="allergiesSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>⚠️ Allergies</h2>
+
+            <button id="addAllergyButton" class="add-button">
+                + Add Allergy
+            </button>
+
+        </div>
+
+        <div id="allergiesList"></div>
+
+    </div>
+
+
+    <!-- FEEDING SCHEDULE SECTION -->
+
+    <div id="feedingSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>🍖 Feeding Schedule</h2>
+
+            <button id="addFeedingButton" class="add-button">
+                + Add Feeding Schedule
+            </button>
+
+        </div>
+
+        <div id="feedingList"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     APPOINTMENT MODAL
+========================================= -->
+
+<div id="appointmentModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="appointmentModalTitle">
+                📅 Add Appointment
+            </h2>
+
+            <button type="button"
+                    id="closeAppointmentModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="appointmentForm">
+
+            <label for="ap_date">Appointment Date</label>
+
+            <input type="date" id="ap_date" required>
+
+            <label for="reason">Reason</label>
+
+            <input type="text"
+                   id="reason"
+                   placeholder="e.g. Routine checkup"
+                   required>
+
+            <label for="status">Status</label>
+
+            <select id="status" required>
+
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+
+            </select>
+
+            <p id="appointmentError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     VACCINATION MODAL
+========================================= -->
+
+<div id="vaccinationModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="vaccinationModalTitle">
+                💉 Add Vaccination
+            </h2>
+
+            <button type="button"
+                    id="closeVaccinationModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="vaccinationForm">
+
+            <label for="vac_name">Vaccine Name</label>
+
+            <input type="text"
+                   id="vac_name"
+                   placeholder="e.g. Rabies"
+                   required>
+
+            <label for="date_given">Date Given</label>
+
+            <input type="date"
+                   id="date_given"
+                   required>
+
+            <label for="next_vaccine_date">
+                Next Vaccination Date
+            </label>
+
+            <input type="date"
+                   id="next_vaccine_date"
+                   required>
+
+            <p id="vaccinationError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Vaccination
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     MEDICATION MODAL
+========================================= -->
+
+<div id="medicationModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="medicationModalTitle">
+                💊 Add Medication
+            </h2>
+
+            <button type="button"
+                    id="closeMedicationModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="medicationForm">
+
+            <label for="med_name">Medication Name</label>
+
+            <input type="text"
+                   id="med_name"
+                   placeholder="Enter medication name"
+                   required>
+
+            <label for="dosage">Dosage</label>
+
+            <input type="number"
+                   id="dosage"
+                   min="0.01"
+                   step="any"
+                   placeholder="Enter dosage"
+                   required>
+
+            <label for="dosage_unit">Dosage Unit</label>
+
+            <input type="text"
+                   id="dosage_unit"
+                   placeholder="e.g. mg, ml, tablet"
+                   required>
+
+            <label for="times_per_day">Times Per Day</label>
+
+            <input type="number"
+                   id="times_per_day"
+                   min="1"
+                   step="1"
+                   placeholder="Enter frequency"
+                   required>
+
+            <label for="start_date">Start Date</label>
+
+            <input type="date"
+                   id="start_date"
+                   required>
+
+            <label for="end_date">End Date</label>
+
+            <input type="date"
+                   id="end_date"
+                   required>
+
+            <p id="medicationError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Medication
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     ALLERGY MODAL
+========================================= -->
+
+<div id="allergyModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="allergyModalTitle">
+                ⚠️ Add Allergy
+            </h2>
+
+            <button type="button"
+                    id="closeAllergyModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="allergyForm">
+
+            <label for="al_name">Allergy Name</label>
+
+            <input type="text"
+                   id="al_name"
+                   placeholder="e.g. Chicken"
+                   maxlength="100"
+                   required>
+
+            <label for="al_type">Allergy Type</label>
+
+            <input type="text"
+                   id="al_type"
+                   placeholder="e.g. Food, Environmental"
+                   maxlength="100"
+                   required>
+
+            <label for="severity">Severity</label>
+
+            <select id="severity" required>
+
+                <option value="" disabled selected>
+                    Select severity
+                </option>
+
+                <option value="Mild">Mild</option>
+
+                <option value="Moderate">Moderate</option>
+
+                <option value="Severe">Severe</option>
+
+            </select>
+
+            <p id="allergyError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Allergy
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     FEEDING SCHEDULE MODAL
+========================================= -->
+
+<div id="feedingModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="feedingModalTitle">
+                🍖 Add Feeding Schedule
+            </h2>
+
+            <button type="button"
+                    id="closeFeedingModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="feedingForm">
+
+            <label for="food_name">Food Name</label>
+
+            <input type="text"
+                   id="food_name"
+                   placeholder="e.g. Chicken Kibble"
+                   required>
+
+            <label for="food_type">Food Type</label>
+
+            <input type="text"
+                   id="food_type"
+                   placeholder="e.g. Dry Food, Wet Food"
+                   required>
+
+            <label for="quantity">Quantity</label>
+
+            <input type="number"
+                   id="quantity"
+                   min="0.01"
+                   step="any"
+                   placeholder="Enter quantity"
+                   required>
+
+            <label for="quantity_unit">Quantity Unit</label>
+
+            <input type="text"
+                   id="quantity_unit"
+                   placeholder="e.g. g, kg, ml, cups"
+                   required>
+
+            <label for="feeding_time">Feeding Time</label>
+
+            <input type="time"
+                   id="feeding_time"
+                   required>
+
+            <p id="feedingError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Feeding Schedule
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ========================================
+// PET PROFILE
+// ========================================
+
+const petId = Number('<%= id %>');
+
+async function loadPet()
+{
+    try {
+
+        const response = await fetch(`/pet/profile/${petId}`);
+
+        if(!response.ok)
+        {
+            alert('Unable to load pet');
+            return;
+        }
+
+        const pet = await response.json();
+
+        const emojis = {
+            dog: '🐶',
+            cat: '🐱',
+            rabbit: '🐰',
+            bird: '🐦'
+        };
+
+        document.getElementById('petEmoji').textContent =
+            emojis[pet.species.toLowerCase()] || '🐾';
+
+        document.getElementById('petName').textContent =
+            pet.p_name;
+
+        document.getElementById('species').textContent =
+            pet.species;
+
+        document.getElementById('breed').textContent =
+            pet.breed;
+
+        document.getElementById('birthday').textContent =
+            pet.birthday;
+
+        document.getElementById('gender').textContent =
+            pet.gender;
+
+        document.getElementById('weight').textContent =
+            pet.weight + ' kg';
+
+    } catch(err) {
+
+        alert('Unable to connect to the server');
+
+    }
+}
+
+loadPet();
+
+
+// ========================================
+// CARE SECTIONS
+// ========================================
+
+const careSections = [
+
+    'appointmentsSection',
+
+    'vaccinationsSection',
+
+    'medicationsSection',
+
+    'allergiesSection',
+
+    'feedingSection'
+
+];
+
+
+// HIDE ALL SECTIONS EXCEPT SELECTED SECTION
+
+function showSection(sectionId)
+{
+    careSections.forEach(id => {
+
+        document.getElementById(id).style.display =
+            id === sectionId ? 'block' : 'none';
+
+    });
+}
+
+
+// ========================================
+// CREATE TEXT ELEMENT
+// ========================================
+
+function createTextElement(tag, text, className)
+{
+    const element = document.createElement(tag);
+
+    element.textContent = text;
+
+    if(className)
+    {
+        element.className = className;
+    }
+
+    return element;
+}
+
+
+// ========================================
+// REUSABLE CRUD FUNCTION
+// ========================================
+
+function setupCareModule(config)
+{
+    const careCard =
+        document.getElementById(config.cardId);
+
+    const list =
+        document.getElementById(config.listId);
+
+    const addButton =
+        document.getElementById(config.addButtonId);
+
+    const modal =
+        document.getElementById(config.modalId);
+
+    const modalTitle =
+        document.getElementById(config.modalTitleId);
+
+    const closeButton =
+        document.getElementById(config.closeButtonId);
+
+    const form =
+        document.getElementById(config.formId);
+
+    const error =
+        document.getElementById(config.errorId);
+
+    let editingId = null;
+
+    let saving = false;
+
+
+    // ========================================
+    // DISPLAY RECORDS
+    // ========================================
+
+    async function loadRecords()
+    {
+        try {
+
+            list.textContent = 'Loading...';
+
+            const response = await fetch(config.getUrl);
+
+            if(!response.ok)
+            {
+                const result = await response.json();
+
+                list.textContent =
+                    result.error ||
+                    `Unable to load ${config.plural}`;
+
+                return;
+            }
+
+            const records = await response.json();
+
+            list.innerHTML = '';
+
+            if(records.length === 0)
+            {
+                list.textContent =
+                    `No ${config.plural} yet`;
+
+                return;
+            }
+
+            records.forEach(record => {
+
+                const card = document.createElement('div');
+
+                card.classList.add(config.cardClass);
+
+
+                // DISPLAY RECORD INFORMATION
+
+                const elements = config.renderRecord(record);
+
+                elements.forEach(element => {
+
+                    card.appendChild(element);
+
+                });
+
+
+                // ACTION BUTTONS
+
+                const actions = document.createElement('div');
+
+                actions.classList.add('appointment-actions');
+
+
+                // ========================================
+                // EDIT BUTTON
+                // ========================================
+
+                const editButton =
+                    document.createElement('button');
+
+                editButton.type = 'button';
+
+                editButton.textContent = '✏️ Edit';
+
+                editButton.classList.add('edit-button');
+
+                editButton.addEventListener('click', () => {
+
+                    if(saving)
+                    {
+                        return;
+                    }
+
+                    editingId = record[config.primaryKey];
+
+                    form.reset();
+
+                    config.fields.forEach(field => {
+
+                        document.getElementById(field).value =
+                            record[field] ?? '';
+
+                    });
+
+                    error.textContent = '';
+
+                    modalTitle.textContent =
+                        `✏️ Edit ${config.singular}`;
+
+                    modal.classList.add('active');
+
+                });
+
+
+                // ========================================
+                // DELETE BUTTON
+                // ========================================
+
+                const deleteButton =
+                    document.createElement('button');
+
+                deleteButton.type = 'button';
+
+                deleteButton.textContent = '🗑️ Delete';
+
+                deleteButton.classList.add('delete-button');
+
+                deleteButton.addEventListener('click', async () => {
+
+                    const confirmed = confirm(
+                        `Are you sure you want to delete this ${config.singular.toLowerCase()}?`
+                    );
+
+                    if(!confirmed)
+                    {
+                        return;
+                    }
+
+                    deleteButton.disabled = true;
+
+                    try {
+
+                        const response = await fetch(
+
+                            `${config.baseUrl}/${record[config.primaryKey]}`,
+
+                            {
+                                method: 'DELETE',
+
+                                credentials: 'same-origin'
+                            }
+
+                        );
+
+                        const result = await response.json();
+
+                        if(response.ok)
+                        {
+                            await loadRecords();
+                        }
+                        else
+                        {
+                            alert(
+                                result.error ||
+                                'Unable to delete record'
+                            );
+                        }
+
+                    } catch(err) {
+
+                        alert('Unable to connect to the server');
+
+                    } finally {
+
+                        deleteButton.disabled = false;
+
+                    }
+
+                });
+
+                actions.appendChild(editButton);
+
+                actions.appendChild(deleteButton);
+
+                card.appendChild(actions);
+
+                list.appendChild(card);
+
+            });
+
+        } catch(err) {
+
+            list.textContent =
+                'Unable to load records. Please try again.';
+
+        }
+    }
+
+
+    // ========================================
+    // OPEN CARE SECTION
+    // ========================================
+
+    careCard.addEventListener('click', async () => {
+
+        showSection(config.sectionId);
+
+        await loadRecords();
+
+    });
+
+
+    // ========================================
+    // OPEN ADD MODAL
+    // ========================================
+
+    addButton.addEventListener('click', () => {
+
+        if(saving)
+        {
+            return;
+        }
+
+        editingId = null;
+
+        form.reset();
+
+        error.textContent = '';
+
+        modalTitle.textContent =
+            `${config.emoji} Add ${config.singular}`;
+
+        modal.classList.add('active');
+
+    });
+
+
+    // ========================================
+    // CLOSE MODAL
+    // ========================================
+
+    closeButton.addEventListener('click', () => {
+
+        if(!saving)
+        {
+            modal.classList.remove('active');
+        }
+
+    });
+
+
+    modal.addEventListener('click', event => {
+
+        if(event.target === modal && !saving)
+        {
+            modal.classList.remove('active');
+        }
+
+    });
+
+
+    // ========================================
+    // ADD AND UPDATE RECORDS
+    // ========================================
+
+    form.addEventListener('submit', async event => {
+
+        event.preventDefault();
+
+        if(saving)
+        {
+            return;
+        }
+
+        error.textContent = '';
+
+        const data = {};
+
+
+        // RETRIEVE FORM VALUES
+
+        config.fields.forEach(field => {
+
+            const input = document.getElementById(field);
+
+            if(input.type === 'number')
+            {
+                data[field] =
+                    input.value === ''
+                        ? null
+                        : Number(input.value);
+            }
+            else
+            {
+                data[field] = input.value.trim();
+            }
+
+        });
+
+
+        // ADD PET ID
+
+        data.p_id = petId;
+
+
+        // VALIDATE FORM DATA
+
+        const validationError = config.validate(data);
+
+        if(validationError)
+        {
+            error.textContent = validationError;
+            return;
+        }
+
+
+        // DETERMINE POST OR PATCH
+
+        const url = editingId === null
+            ? config.baseUrl
+            : `${config.baseUrl}/${editingId}`;
+
+        const method = editingId === null
+            ? 'POST'
+            : 'PATCH';
+
+
+        // SEND REQUEST
+
+        const submitButton =
+            form.querySelector('button[type="submit"]');
+
+        saving = true;
+
+        submitButton.disabled = true;
+
+        try {
+
+            const response = await fetch(url, {
+
+                method: method,
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                credentials: 'same-origin',
+
+                body: JSON.stringify(data)
+
+            });
+
+            const result = await response.json();
+
+            if(response.ok)
+            {
+                form.reset();
+
+                editingId = null;
+
+                modal.classList.remove('active');
+
+                await loadRecords();
+            }
+            else
+            {
+                error.textContent =
+                    result.error || 'Unable to save record';
+            }
+
+        } catch(err) {
+
+            error.textContent =
+                'Unable to connect to the server';
+
+        } finally {
+
+            saving = false;
+
+            submitButton.disabled = false;
+
+        }
+
+    });
+
+}
+
+
+// ========================================
+// APPOINTMENTS CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Appointment',
+
+    plural: 'appointments',
+
+    emoji: '📅',
+
+    primaryKey: 'ap_id',
+
+    baseUrl: '/appointment',
+
+    getUrl: `/appointment/pet/id/${petId}`,
+
+    cardId: 'appointmentsCard',
+
+    sectionId: 'appointmentsSection',
+
+    listId: 'appointmentsList',
+
+    addButtonId: 'addAppointmentButton',
+
+    modalId: 'appointmentModal',
+
+    modalTitleId: 'appointmentModalTitle',
+
+    closeButtonId: 'closeAppointmentModal',
+
+    formId: 'appointmentForm',
+
+    errorId: 'appointmentError',
+
+    cardClass: 'appointment-card',
+
+    fields: [
+        'ap_date',
+        'reason',
+        'status'
+    ],
+
+
+    renderRecord: function(app)
+    {
+        const reason = createTextElement(
+            'h3',
+            app.reason
+        );
+
+        const date = createTextElement(
+            'p',
+            '📅 Date: ' + app.ap_date
+        );
+
+        const status = createTextElement(
+            'p',
+            app.status,
+            'appointment-status ' + app.status.toLowerCase()
+        );
+
+        return [
+            reason,
+            date,
+            status
+        ];
+    },
+
+
+    validate: function(data)
+    {
+        if(!data.reason)
+        {
+            return 'Please enter a reason';
+        }
+
+        if(!data.ap_date)
+        {
+            return 'Please select an appointment date';
+        }
+
+        if(!['Scheduled','Completed','Cancelled'].includes(data.status))
+        {
+            return 'Please select a valid status';
+        }
+
+        return null;
+    }
+
+});
+
+
+// ========================================
+// VACCINATIONS CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Vaccination',
+
+    plural: 'vaccinations',
+
+    emoji: '💉',
+
+    primaryKey: 'v_id',
+
+    baseUrl: '/vaccination',
+
+    getUrl: `/vaccination/pet/id/${petId}`,
+
+    cardId: 'vaccinationsCard',
+
+    sectionId: 'vaccinationsSection',
+
+    listId: 'vaccinationsList',
+
+    addButtonId: 'addVaccinationButton',
+
+    modalId: 'vaccinationModal',
+
+    modalTitleId: 'vaccinationModalTitle',
+
+    closeButtonId: 'closeVaccinationModal',
+
+    formId: 'vaccinationForm',
+
+    errorId: 'vaccinationError',
+
+    cardClass: 'vaccination-card',
+
+    fields: [
+        'vac_name',
+        'date_given',
+        'next_vaccine_date'
+    ],
+
+
+    renderRecord: function(vacc)
+    {
+        const name = createTextElement(
+            'h3',
+            '💉 ' + vacc.vac_name
+        );
+
+        const dateGiven = createTextElement(
+            'p',
+            '📅 Date Given: ' + vacc.date_given
+        );
+
+        const nextDate = createTextElement(
+            'p',
+            '📅 Next Vaccination: ' + vacc.next_vaccine_date
+        );
+
+        return [
+            name,
+            dateGiven,
+            nextDate
+        ];
+    },
+
+
+    validate: function(data)
+    {
+        if(!data.vac_name)
+        {
+            return 'Please enter a vaccine name';
+        }
+
+        if(!data.date_given || !data.next_vaccine_date)
+        {
+            return 'Please enter both dates';
+        }
+
+        if(data.next_vaccine_date < data.date_given)
+        {
+            return 'Next vaccination date cannot be before the date given';
+        }
+
+        return null;
+    }
+
+});
+
+
+// ========================================
+// MEDICATIONS CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Medication',
+
+    plural: 'medications',
+
+    emoji: '💊',
+
+    primaryKey: 'med_id',
+
+    baseUrl: '/medication',
+
+    getUrl: `/medication/pet/${petId}`,
+
+    cardId: 'medicationsCard',
+
+    sectionId: 'medicationsSection',
+
+    listId: 'medicationsList',
+
+    addButtonId: 'addMedicationButton',
+
+    modalId: 'medicationModal',
+
+    modalTitleId: 'medicationModalTitle',
+
+    closeButtonId: 'closeMedicationModal',
+
+    formId: 'medicationForm',
+
+    errorId: 'medicationError',
+
+    cardClass: 'medication-card',
+
+    fields: [
+        'med_name',
+        'dosage',
+        'dosage_unit',
+        'times_per_day',
+        'start_date',
+        'end_date'
+    ],
+
+
+    renderRecord: function(med)
+    {
+        const name = createTextElement(
+            'h3',
+            '💊 ' + med.med_name
+        );
+
+        const dosage = createTextElement(
+            'p',
+            'Dosage: ' + med.dosage + ' ' + med.dosage_unit
+        );
+
+        const frequency = createTextElement(
+            'p',
+            'Frequency: ' + med.times_per_day + ' time(s) per day'
+        );
+
+        const startDate = createTextElement(
+            'p',
+            '📅 Start Date: ' + med.start_date
+        );
+
+        const endDate = createTextElement(
+            'p',
+            '📅 End Date: ' + med.end_date
+        );
+
+        return [
+            name,
+            dosage,
+            frequency,
+            startDate,
+            endDate
+        ];
+    },
+
+
+    validate: function(data)
+    {
+        if(!data.med_name)
+        {
+            return 'Please enter a medication name';
+        }
+
+        if(!data.dosage_unit)
+        {
+            return 'Please enter a dosage unit';
+        }
+
+        if(!Number.isFinite(data.dosage) || data.dosage <= 0)
+        {
+            return 'Dosage must be greater than zero';
+        }
+
+        if(!Number.isInteger(data.times_per_day) ||
+           data.times_per_day <= 0)
+        {
+            return 'Times per day must be a positive whole number';
+        }
+
+        if(!data.start_date || !data.end_date)
+        {
+            return 'Please enter both dates';
+        }
+
+        if(data.end_date < data.start_date)
+        {
+            return 'End date cannot be before the start date';
+        }
+
+        return null;
+    }
+
+});
+
+
+// ========================================
+// ALLERGIES CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Allergy',
+
+    plural: 'allergies',
+
+    emoji: '⚠️',
+
+    primaryKey: 'al_id',
+
+    baseUrl: '/allergy',
+
+    getUrl: `/allergy/pet/id/${petId}`,
+
+    cardId: 'allergiesCard',
+
+    sectionId: 'allergiesSection',
+
+    listId: 'allergiesList',
+
+    addButtonId: 'addAllergyButton',
+
+    modalId: 'allergyModal',
+
+    modalTitleId: 'allergyModalTitle',
+
+    closeButtonId: 'closeAllergyModal',
+
+    formId: 'allergyForm',
+
+    errorId: 'allergyError',
+
+    cardClass: 'allergy-card',
+
+    fields: [
+        'al_name',
+        'al_type',
+        'severity'
+    ],
+
+
+    renderRecord: function(allergy)
+    {
+        const name = createTextElement(
+            'h3',
+            '⚠️ ' + allergy.al_name
+        );
+
+        const type = createTextElement(
+            'p',
+            'Allergy Type: ' + allergy.al_type
+        );
+
+        const severity = createTextElement(
+            'p',
+            allergy.severity,
+            'allergy-severity ' + allergy.severity.toLowerCase()
+        );
+
+        return [
+            name,
+            type,
+            severity
+        ];
+    },
+
+
+    validate: function(data)
+    {
+        if(!data.al_name)
+        {
+            return 'Please enter an allergy name';
+        }
+
+        if(!data.al_type)
+        {
+            return 'Please enter an allergy type';
+        }
+
+        if(!['Mild','Moderate','Severe'].includes(data.severity))
+        {
+            return 'Please select a valid severity';
+        }
+
+        return null;
+    }
+
+});
+
+
+// ========================================
+// FEEDING SCHEDULE CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Feeding Schedule',
+
+    plural: 'feeding schedules',
+
+    emoji: '🍖',
+
+    primaryKey: 'sc_id',
+
+    baseUrl: '/feeding_schedule',
+
+    getUrl: `/feeding_schedule/pet/id/${petId}`,
+
+    cardId: 'feedingCard',
+
+    sectionId: 'feedingSection',
+
+    listId: 'feedingList',
+
+    addButtonId: 'addFeedingButton',
+
+    modalId: 'feedingModal',
+
+    modalTitleId: 'feedingModalTitle',
+
+    closeButtonId: 'closeFeedingModal',
+
+    formId: 'feedingForm',
+
+    errorId: 'feedingError',
+
+    cardClass: 'feeding-card',
+
+    fields: [
+        'food_name',
+        'food_type',
+        'quantity',
+        'quantity_unit',
+        'feeding_time'
+    ],
+
+
+    // DISPLAY FEEDING SCHEDULE
+
+    renderRecord: function(feeding)
+    {
+        const name = createTextElement(
+            'h3',
+            '🍖 ' + feeding.food_name
+        );
+
+        const type = createTextElement(
+            'p',
+            'Food Type: ' + feeding.food_type
+        );
+
+        const quantity = createTextElement(
+            'p',
+            'Quantity: ' +
+            feeding.quantity + ' ' +
+            feeding.quantity_unit
+        );
+
+        const time = createTextElement(
+            'p',
+            '🕒 Feeding Time: ' + feeding.feeding_time,
+            'feeding-time'
+        );
+
+        return [
+            name,
+            type,
+            quantity,
+            time
+        ];
+    },
+
+
+    // VALIDATE FEEDING SCHEDULE
+
+    validate: function(data)
+    {
+        if(!data.food_name)
+        {
+            return 'Please enter a food name';
+        }
+
+        if(!data.food_type)
+        {
+            return 'Please enter a food type';
+        }
+
+        if(!Number.isFinite(data.quantity) ||
+           data.quantity <= 0)
+        {
+            return 'Quantity must be greater than zero';
+        }
+
+        if(!data.quantity_unit)
+        {
+            return 'Please enter a quantity unit';
+        }
+
+        if(!data.feeding_time)
+        {
+            return 'Please select a feeding time';
+        }
+
+        return null;
+    }
+
+});
+
+</script>
+
+</body>
+</html>

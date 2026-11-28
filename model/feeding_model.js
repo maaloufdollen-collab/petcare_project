@@ -1,26 +1,26 @@
 const pool = require('../config/db');
 
-async function findall()
+async function findall(user_id)
 {
-    const feeding = await pool.query(`SELECT sc_id, food_name, food_type, quantity, TO_CHAR(feeding_time, 'HH24:MI') AS feeding_time, quantity_unit, p_id FROM "feeding_schedule"`);
+    const feeding = await pool.query(`SELECT f.sc_id, f.food_name, f.food_type,f.quantity,TO_CHAR(f.feeding_time, 'HH24:MI') AS feeding_time,f.quantity_unit, f.p_id FROM "feeding_schedule" f JOIN "pets" p ON f.p_id = p.p_id WHERE p.user_id=$1 ORDER BY f.feeding_time ASC`,[user_id]);
     return feeding.rows; 
 }
 
-async function findByPetId(id)
+async function findByPetId(id,user_id)
 {
-    const result = await pool.query(`SELECT sc_id, food_name, food_type, quantity, TO_CHAR(feeding_time, 'HH24:MI') AS feeding_time, quantity_unit, p_id FROM "feeding_schedule" WHERE p_id=$1`, [id]);
+    const result = await pool.query(`SELECT f.sc_id, f.food_name, f.food_type, f.quantity, TO_CHAR(f.feeding_time, 'HH24:MI') AS feeding_time, f.quantity_unit, f.p_id FROM "feeding_schedule" f JOIN "pets" p ON f.p_id=p.p_id WHERE f.p_id=$1 AND p.user_id=$2 ORDER BY f.feeding_time ASC`, [id,user_id]);
     return result.rows;
 }
 
-async function findByPetName(name)
+async function findByPetName(name,user_id)
 {
-    const result = await pool.query(`SELECT "feeding_schedule".sc_id, "feeding_schedule".food_name, "feeding_schedule".food_type, "feeding_schedule".quantity, TO_CHAR("feeding_schedule".feeding_time, 'HH24:MI') AS feeding_time, "feeding_schedule".quantity_unit, "feeding_schedule".p_id FROM "feeding_schedule" JOIN "pets" ON "feeding_schedule".p_id = "pets".p_id WHERE "pets".p_name=$1`, [name]);
+    const result = await pool.query(`SELECT f.sc_id, f.food_name, f.food_type, f.quantity, TO_CHAR(f.feeding_time, 'HH24:MI') AS feeding_time, f.quantity_unit,f.p_id FROM "feeding_schedule" f JOIN "pets" p ON f.p_id = p.p_id WHERE p.p_name=$1 AND p.user_id=$2 ORDER BY f.feeding_time ASC`, [name,user_id]);
     return result.rows;
 }
 
-async function findByFeedId(id)
+async function findByFeedId(id,user_id)
 {
-    const result = await pool.query(`SELECT sc_id, food_name, food_type, quantity, TO_CHAR(feeding_time, 'HH24:MI') AS feeding_time, quantity_unit, p_id FROM "feeding_schedule" WHERE sc_id=$1`, [id]);
+    const result = await pool.query(`SELECT f.sc_id, f.food_name, f.food_type, f.quantity, TO_CHAR(f.feeding_time, 'HH24:MI') AS feeding_time, f.quantity_unit, f.p_id FROM "feeding_schedule" f JOIN "pets" p ON f.p_id=p.p_id WHERE f.sc_id=$1 AND p.user_id=$2`, [id,user_id]);
     return result.rows[0];
 }
 
@@ -30,17 +30,24 @@ async function createFeed(food_name, food_type, quantity, feeding_time, quantity
     return new_feeding_schedule.rows[0];
 }
 
-async function updateFeed(food_name, food_type, quantity, feeding_time, quantity_unit, p_id, id)
+async function updateFeed(food_name, food_type, quantity, feeding_time, quantity_unit, p_id, id,user_id)
 {
-    const result = await pool.query(`UPDATE "feeding_schedule" SET food_name=COALESCE($1, food_name), food_type=COALESCE($2, food_type), quantity=COALESCE($3, quantity), feeding_time=COALESCE($4, feeding_time), quantity_unit=COALESCE($5, quantity_unit), p_id=COALESCE($6, p_id) WHERE sc_id=$7 RETURNING sc_id, food_name, food_type, quantity, TO_CHAR(feeding_time, 'HH24:MI') AS feeding_time, quantity_unit, p_id `, [food_name ?? null, food_type ?? null, quantity ?? null, feeding_time ?? null, quantity_unit ?? null, p_id ?? null, id]);
+    const result = await pool.query(`UPDATE "feeding_schedule" f SET food_name=COALESCE($1,f.food_name), food_type=COALESCE($2,f.food_type), quantity=COALESCE($3,f.quantity), feeding_time=COALESCE($4,f.feeding_time), quantity_unit=COALESCE($5,f.quantity_unit), p_id=COALESCE($6,f.p_id) FROM "pets" p WHERE f.p_id=p.p_id AND f.sc_id=$7 AND p.user_id=$8 AND EXISTS(SELECT 1 FROM "pets" pt WHERE pt.p_id=COALESCE($6,f.p_id) AND pt.user_id=$8) RETURNING f.sc_id, f.food_name, f.food_type, f.quantity, TO_CHAR(f.feeding_time, 'HH24:MI') AS feeding_time, f.quantity_unit,f.p_id `, [food_name ?? null, food_type ?? null, quantity ?? null, feeding_time ?? null, quantity_unit ?? null, p_id ?? null, id,user_id]);
     //food_name ?? null => that if food_name has a value use this value if not its equal to null
     return result.rows[0];
 }
 
-async function delFeed(id)
+async function checkPetOwner(p_id,user_id)
 {
-    const result = await pool.query(`DELETE FROM "feeding_schedule" WHERE sc_id=$1 RETURNING sc_id`, [id]); //[id] at the end it means that the first value entered is id
+    const check = await pool.query(`SELECT p_id FROM "pets" WHERE p_id=$1 AND user_id=$2`,[p_id,user_id]);
+
+    return check.rows[0];
+}
+
+async function delFeed(id,user_id)
+{
+    const result = await pool.query(`DELETE FROM "feeding_schedule" f USING "pets" p WHERE f.p_id=p.p_id AND f.sc_id=$1 AND p.user_id=$2 RETURNING f.sc_id`, [id,user_id]); //[id] at the end it means that the first value entered is id
     return result.rows[0];
 }
 
-module.exports = {findall, findByPetId, findByPetName, findByFeedId, createFeed, updateFeed, delFeed};
+module.exports = {findall, findByPetId, findByPetName, findByFeedId, createFeed, updateFeed,checkPetOwner, delFeed};

@@ -351,3 +351,155 @@ button {
     margin: 9px 0;
     color: #655776;
 }
+
+/* ADD PET MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 35, 75, 0.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 40px rgba(50, 35, 75, 0.15);
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-heading h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+}
+
+.modal-content p {
+    color: #978ca5;
+}
+
+.close-button {
+    background: #f0e7ff;
+    color: #7353a5;
+    border: none;
+    border-radius: 12px;
+    width: 35px;
+    height: 35px;
+    font-size: 25px;
+}
+
+#addPetForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#addPetForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#addPetForm input,
+#addPetForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    outline: none;
+    margin-bottom: 5px;
+}
+
+#addPetForm input:focus,
+#addPetForm select:focus {
+    border-color: #9c7bce;
+}
+
+#addPetForm .add-button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+#addPetForm .form-error {
+    color: #c94b65;
+    font-size: 14px;
+    margin: 0;
+}
+/* PET ACTIONS */
+
+.pet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(115, 83, 165, 0.15);
+}
+
+.edit-button {
+    flex: 1;
+    background: #e5d9ff;
+    color: #7353a5;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.edit-button:hover {
+    background: #d5c2fa;
+    transform: translateY(-2px);
+}
+.delete-button {
+    flex: 1;
+    background: #ffced9;
+    color: #9d4568;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+    background: #ffb5c8;
+    transform: translateY(-2px);
+}
+.profile-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #9adfc4;
+    color: #315b50;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: all 0.2s ease;
+}
+
+.profile-button:hover {
+    background: #82d3b4;
+    transform: translateY(-2px);
+}
