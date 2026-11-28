@@ -18,6 +18,7 @@ const medicationRoutes=require('./router/medication_routes');
 const activityRoutes = require('./router/activity_routes');
 const allergyRoutes = require('./router/allergy_routes');
 const reminderRoutes=require('./router/reminder_routes');
+const recordRoutes = require('./router/medical_record_routes');
 
 app.use(express.json());//middleware to parse JSON body
 
@@ -41,7 +42,8 @@ app.use('/feeding_schedule', feedingRoutes);
 app.use('/medication', medicationRoutes);
 app.use('/activity', activityRoutes);
 app.use('/allergy', allergyRoutes);
-app.use('/reminder',reminderRoutes);
+app.use('/reminder', reminderRoutes);
+app.use('/record', recordRoutes);
 
 app.get('/login',(req,res)=>{
      res.render('login');
