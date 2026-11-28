@@ -27,19 +27,44 @@ function destroySession(req) {
 
 async function signup(req,res)
 {
- const { name, email, password } = req.body;
+  try{
+ const { full_name, email, password } = req.body;
 
-  if (!name || !email || !password) {
+  if (!full_name|| !email || !password) {
     return res.status(400).json({ error: 'name, email and password are required' });
+  }
+  if(typeof full_name !=='string'||typeof email!=='string'||!full_name.trim()||!email.trim())
+  {
+    return res.status(400).json({error:'Invalid name or email'});
   }
   if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
     return res.status(400).json({error: `password must be at least 8 characters` });
   }
-
+  const normalizedEmail=normalizeEmail(email);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail))
+  {
+    return res.status(400).json({error:'Invalid email address'});
+  }
+  //check if the email already exists
+  const existingUser=await usermodel.findUserByEmail(normalizedEmail);
+  if(existingUser)
+  {
+    return res.status(409).json({error:'This email is already registered'});
+  }
   const passwordHash = await bcrypt.hash(password,12);
 
-  const user = await usermodel.create({ name, email: normalizeEmail(email), passwordHash });
+  const user = await usermodel.createUser(full_name.trim(),normalizedEmail, passwordHash);
   res.status(201).json(user);
+}
+catch(err)
+{
+  console.error(err);
+  if(err.code === '23505')
+  {
+  return res.status(409).json({error:'This email is already registered'});
+  }
+  res.status(500).json({error:'Unable to create account'});
+}
 }
 
 async function login(req,res)
@@ -51,7 +76,7 @@ async function login(req,res)
             {
                 return res.status(400).json({error:'Missing fields'});
             }
-            const log=await usermodel.findUserByEmail(email);
+            const log=await usermodel.findUserByEmail(normalizeEmail(email));
             if(!log)
             {
                 return res.status(401).json({error:'Invalid email or password'});

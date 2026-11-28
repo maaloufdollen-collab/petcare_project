@@ -137,5 +137,22 @@ async function deleteReminder(req,res)
         res.status(500).json({error:'Database error'});
     }
 }
+async function generateAutomaticReminders(req, res)
+{
+    try
+    {
+        const user_id = req.session.user_id;
+        // Generate reminders for the logged-in user
+        await reminder_model.generateReminders(user_id);
+        // Retrieve all pending reminders
+        const reminders =await reminder_model.findReminderByStatus('Pending',user_id);
+        res.json(reminders);
+    }
+    catch(err)
+    {
+        console.error(err);
+        res.status(500).json({ error: 'Unable to generate reminders'});
+    }
+}
 
-module.exports={getall,getById,getBystatus,getUpcoming,create,updateReminder,deleteReminder};
+module.exports={getall,getById,getBystatus,getUpcoming,create,updateReminder,deleteReminder,generateAutomaticReminders};

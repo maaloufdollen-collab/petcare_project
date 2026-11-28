@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,10 +92,16 @@
             <p>Organize daily meals</p>
         </div>
 
-        <div class="care-card activities">
+        <div class="care-card activities" id="activitiesCard">
             <span>🎾</span>
             <h3>Activities</h3>
             <p>Track exercise and playtime</p>
+        </div>
+
+        <div class="care-card expenses" id="expensesCard">
+            <span>💰</span>
+            <h3>Expenses</h3>
+            <p>Track your pet's spending</p>
         </div>
 
     </div>
@@ -194,12 +201,74 @@
 
     </div>
 
+
+    <!-- ACTIVITIES SECTION -->
+
+    <div id="activitiesSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>🎾 Activities</h2>
+
+            <button id="addActivityButton" class="add-button">
+                + Add Activity
+            </button>
+
+        </div>
+
+        <div id="activitiesList"></div>
+
+    </div>
+
+
+    <!-- EXPENSES SECTION -->
+
+    <div id="expensesSection" style="display: none;">
+
+        <div class="appointment-heading">
+
+            <h2>💰 Expenses</h2>
+
+            <button id="addExpenseButton" class="add-button">
+                + Add Expense
+            </button>
+
+        </div>
+
+        <!-- EXPENSE SUMMARY -->
+
+        <div class="expense-summary">
+
+            <div class="expense-summary-box total-expenses-box">
+
+                <h3>Total Expenses</h3>
+
+                <p id="totalExpenses">—</p>
+
+            </div>
+
+            <div class="expense-summary-box monthly-expenses-box">
+
+                <h3>This Month</h3>
+
+                <p id="monthlyExpenses">—</p>
+
+            </div>
+
+        </div>
+
+        <p id="expenseSummaryError" class="form-error"></p>
+
+        <div id="expensesList"></div>
+
+    </div>
+
 </div>
 
 
 <!-- ========================================
      APPOINTMENT MODAL
-========================================= -->
+======================================== -->
 
 <div id="appointmentModal" class="modal">
 
@@ -207,9 +276,7 @@
 
         <div class="modal-heading">
 
-            <h2 id="appointmentModalTitle">
-                📅 Add Appointment
-            </h2>
+            <h2 id="appointmentModalTitle">📅 Add Appointment</h2>
 
             <button type="button"
                     id="closeAppointmentModal"
@@ -257,7 +324,7 @@
 
 <!-- ========================================
      VACCINATION MODAL
-========================================= -->
+======================================== -->
 
 <div id="vaccinationModal" class="modal">
 
@@ -265,9 +332,7 @@
 
         <div class="modal-heading">
 
-            <h2 id="vaccinationModalTitle">
-                💉 Add Vaccination
-            </h2>
+            <h2 id="vaccinationModalTitle">💉 Add Vaccination</h2>
 
             <button type="button"
                     id="closeVaccinationModal"
@@ -315,7 +380,7 @@
 
 <!-- ========================================
      MEDICATION MODAL
-========================================= -->
+======================================== -->
 
 <div id="medicationModal" class="modal">
 
@@ -323,9 +388,7 @@
 
         <div class="modal-heading">
 
-            <h2 id="medicationModalTitle">
-                💊 Add Medication
-            </h2>
+            <h2 id="medicationModalTitle">💊 Add Medication</h2>
 
             <button type="button"
                     id="closeMedicationModal"
@@ -371,15 +434,11 @@
 
             <label for="start_date">Start Date</label>
 
-            <input type="date"
-                   id="start_date"
-                   required>
+            <input type="date" id="start_date" required>
 
             <label for="end_date">End Date</label>
 
-            <input type="date"
-                   id="end_date"
-                   required>
+            <input type="date" id="end_date" required>
 
             <p id="medicationError" class="form-error"></p>
 
@@ -396,7 +455,7 @@
 
 <!-- ========================================
      ALLERGY MODAL
-========================================= -->
+======================================== -->
 
 <div id="allergyModal" class="modal">
 
@@ -404,9 +463,7 @@
 
         <div class="modal-heading">
 
-            <h2 id="allergyModalTitle">
-                ⚠️ Add Allergy
-            </h2>
+            <h2 id="allergyModalTitle">⚠️ Add Allergy</h2>
 
             <button type="button"
                     id="closeAllergyModal"
@@ -443,9 +500,7 @@
                 </option>
 
                 <option value="Mild">Mild</option>
-
                 <option value="Moderate">Moderate</option>
-
                 <option value="Severe">Severe</option>
 
             </select>
@@ -465,7 +520,7 @@
 
 <!-- ========================================
      FEEDING SCHEDULE MODAL
-========================================= -->
+======================================== -->
 
 <div id="feedingModal" class="modal">
 
@@ -473,9 +528,7 @@
 
         <div class="modal-heading">
 
-            <h2 id="feedingModalTitle">
-                🍖 Add Feeding Schedule
-            </h2>
+            <h2 id="feedingModalTitle">🍖 Add Feeding Schedule</h2>
 
             <button type="button"
                     id="closeFeedingModal"
@@ -527,6 +580,136 @@
 
             <button type="submit" class="add-button">
                 Save Feeding Schedule
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     ACTIVITY MODAL
+======================================== -->
+
+<div id="activityModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="activityModalTitle">🎾 Add Activity</h2>
+
+            <button type="button"
+                    id="closeActivityModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="activityForm">
+
+            <label for="act_type">Activity Type</label>
+
+            <input type="text"
+                   id="act_type"
+                   placeholder="e.g. Walking, Playing, Training"
+                   required>
+
+            <label for="act_date">Activity Date</label>
+
+            <input type="date"
+                   id="act_date"
+                   required>
+
+            <label for="act_time">Activity Time</label>
+
+            <input type="time"
+                   id="act_time"
+                   required>
+
+            <label for="duration">Duration (minutes)</label>
+
+            <input type="number"
+                   id="duration"
+                   min="1"
+                   max="2147483647"
+                   step="1"
+                   placeholder="e.g. 30"
+                   required>
+
+            <p id="activityError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Activity
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ========================================
+     EXPENSE MODAL
+======================================== -->
+
+<div id="expenseModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="expenseModalTitle">💰 Add Expense</h2>
+
+            <button type="button"
+                    id="closeExpenseModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="expenseForm">
+
+            <label for="expense_type">Expense Type</label>
+
+            <input type="text"
+                   id="expense_type"
+                   maxlength="50"
+                   placeholder="e.g. Food, Grooming, Veterinary Visit"
+                   required>
+
+            <label for="amount">Amount ($)</label>
+
+            <input type="number"
+                   id="amount"
+                   min="0.01"
+                   max="99999999.99"
+                   step="0.01"
+                   placeholder="e.g. 25.50"
+                   required>
+
+            <label for="expense_date">Expense Date</label>
+
+            <input type="date"
+                   id="expense_date"
+                   required>
+
+            <label for="description">Description</label>
+
+            <textarea id="description"
+                      maxlength="100"
+                      placeholder="Enter expense description"
+                      required></textarea>
+
+            <p id="expenseError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Expense
             </button>
 
         </form>
@@ -603,14 +786,12 @@ loadPet();
 const careSections = [
 
     'appointmentsSection',
-
     'vaccinationsSection',
-
     'medicationsSection',
-
     'allergiesSection',
-
-    'feedingSection'
+    'feedingSection',
+    'activitiesSection',
+    'expensesSection'
 
 ];
 
@@ -644,6 +825,89 @@ function createTextElement(tag, text, className)
     }
 
     return element;
+}
+
+
+// ========================================
+// FORMAT MONEY
+// ========================================
+
+function formatMoney(amount)
+{
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    }).format(Number(amount));
+}
+
+
+// ========================================
+// LOAD EXPENSE SUMMARY
+// ========================================
+
+async function loadExpenseSummary()
+{
+    const totalElement =
+        document.getElementById('totalExpenses');
+
+    const monthlyElement =
+        document.getElementById('monthlyExpenses');
+
+    const errorElement =
+        document.getElementById('expenseSummaryError');
+
+    totalElement.textContent = '...';
+    monthlyElement.textContent = '...';
+    errorElement.textContent = '';
+
+    try {
+
+        // Retrieve both totals at the same time
+
+        const [totalResponse, monthlyResponse] =
+            await Promise.all([
+
+                fetch(`/expense/total/${petId}`),
+
+                fetch(`/expense/monthly/${petId}`)
+
+            ]);
+
+        if(!totalResponse.ok || !monthlyResponse.ok)
+        {
+            throw new Error('Unable to retrieve expense totals');
+        }
+
+        const total = await totalResponse.json();
+
+        const monthly = await monthlyResponse.json();
+
+        if(total.total_expenses == null ||
+           monthly.monthly_exp == null ||
+           !Number.isFinite(Number(total.total_expenses)) ||
+           !Number.isFinite(Number(monthly.monthly_exp)))
+        {
+            throw new Error('Invalid expense totals');
+        }
+
+        totalElement.textContent =
+            formatMoney(total.total_expenses);
+
+        monthlyElement.textContent =
+            formatMoney(monthly.monthly_exp);
+
+    } catch(err) {
+
+        totalElement.textContent = '—';
+
+        monthlyElement.textContent = '—';
+
+        errorElement.textContent =
+            'Unable to load expense totals';
+
+        console.error(err);
+
+    }
 }
 
 
@@ -817,7 +1081,6 @@ function setupCareModule(config)
 
                             {
                                 method: 'DELETE',
-
                                 credentials: 'same-origin'
                             }
 
@@ -827,7 +1090,7 @@ function setupCareModule(config)
 
                         if(response.ok)
                         {
-                            await loadRecords();
+                            await refreshRecords();
                         }
                         else
                         {
@@ -869,6 +1132,23 @@ function setupCareModule(config)
 
 
     // ========================================
+    // REFRESH RECORDS AND OPTIONAL SUMMARY
+    // ========================================
+
+    async function refreshRecords()
+    {
+        await loadRecords();
+
+        // Only execute onRefresh if the module has one
+
+        if(typeof config.onRefresh === 'function')
+        {
+            await config.onRefresh();
+        }
+    }
+
+
+    // ========================================
     // OPEN CARE SECTION
     // ========================================
 
@@ -876,7 +1156,7 @@ function setupCareModule(config)
 
         showSection(config.sectionId);
 
-        await loadRecords();
+        await refreshRecords();
 
     });
 
@@ -1031,7 +1311,7 @@ function setupCareModule(config)
 
                 modal.classList.remove('active');
 
-                await loadRecords();
+                await refreshRecords();
             }
             else
             {
@@ -1064,33 +1344,25 @@ function setupCareModule(config)
 setupCareModule({
 
     singular: 'Appointment',
-
     plural: 'appointments',
-
     emoji: '📅',
 
     primaryKey: 'ap_id',
 
     baseUrl: '/appointment',
-
     getUrl: `/appointment/pet/id/${petId}`,
 
     cardId: 'appointmentsCard',
-
     sectionId: 'appointmentsSection',
-
     listId: 'appointmentsList',
 
     addButtonId: 'addAppointmentButton',
 
     modalId: 'appointmentModal',
-
     modalTitleId: 'appointmentModalTitle',
-
     closeButtonId: 'closeAppointmentModal',
 
     formId: 'appointmentForm',
-
     errorId: 'appointmentError',
 
     cardClass: 'appointment-card',
@@ -1101,32 +1373,28 @@ setupCareModule({
         'status'
     ],
 
-
     renderRecord: function(app)
     {
-        const reason = createTextElement(
-            'h3',
-            app.reason
-        );
-
-        const date = createTextElement(
-            'p',
-            '📅 Date: ' + app.ap_date
-        );
-
-        const status = createTextElement(
-            'p',
-            app.status,
-            'appointment-status ' + app.status.toLowerCase()
-        );
-
         return [
-            reason,
-            date,
-            status
+
+            createTextElement(
+                'h3',
+                app.reason
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Date: ' + app.ap_date
+            ),
+
+            createTextElement(
+                'p',
+                app.status,
+                'appointment-status ' + app.status.toLowerCase()
+            )
+
         ];
     },
-
 
     validate: function(data)
     {
@@ -1158,33 +1426,25 @@ setupCareModule({
 setupCareModule({
 
     singular: 'Vaccination',
-
     plural: 'vaccinations',
-
     emoji: '💉',
 
     primaryKey: 'v_id',
 
     baseUrl: '/vaccination',
-
     getUrl: `/vaccination/pet/id/${petId}`,
 
     cardId: 'vaccinationsCard',
-
     sectionId: 'vaccinationsSection',
-
     listId: 'vaccinationsList',
 
     addButtonId: 'addVaccinationButton',
 
     modalId: 'vaccinationModal',
-
     modalTitleId: 'vaccinationModalTitle',
-
     closeButtonId: 'closeVaccinationModal',
 
     formId: 'vaccinationForm',
-
     errorId: 'vaccinationError',
 
     cardClass: 'vaccination-card',
@@ -1195,31 +1455,27 @@ setupCareModule({
         'next_vaccine_date'
     ],
 
-
     renderRecord: function(vacc)
     {
-        const name = createTextElement(
-            'h3',
-            '💉 ' + vacc.vac_name
-        );
-
-        const dateGiven = createTextElement(
-            'p',
-            '📅 Date Given: ' + vacc.date_given
-        );
-
-        const nextDate = createTextElement(
-            'p',
-            '📅 Next Vaccination: ' + vacc.next_vaccine_date
-        );
-
         return [
-            name,
-            dateGiven,
-            nextDate
+
+            createTextElement(
+                'h3',
+                '💉 ' + vacc.vac_name
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Date Given: ' + vacc.date_given
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Next Vaccination: ' + vacc.next_vaccine_date
+            )
+
         ];
     },
-
 
     validate: function(data)
     {
@@ -1251,33 +1507,25 @@ setupCareModule({
 setupCareModule({
 
     singular: 'Medication',
-
     plural: 'medications',
-
     emoji: '💊',
 
     primaryKey: 'med_id',
 
     baseUrl: '/medication',
-
     getUrl: `/medication/pet/${petId}`,
 
     cardId: 'medicationsCard',
-
     sectionId: 'medicationsSection',
-
     listId: 'medicationsList',
 
     addButtonId: 'addMedicationButton',
 
     modalId: 'medicationModal',
-
     modalTitleId: 'medicationModalTitle',
-
     closeButtonId: 'closeMedicationModal',
 
     formId: 'medicationForm',
-
     errorId: 'medicationError',
 
     cardClass: 'medication-card',
@@ -1291,43 +1539,37 @@ setupCareModule({
         'end_date'
     ],
 
-
     renderRecord: function(med)
     {
-        const name = createTextElement(
-            'h3',
-            '💊 ' + med.med_name
-        );
-
-        const dosage = createTextElement(
-            'p',
-            'Dosage: ' + med.dosage + ' ' + med.dosage_unit
-        );
-
-        const frequency = createTextElement(
-            'p',
-            'Frequency: ' + med.times_per_day + ' time(s) per day'
-        );
-
-        const startDate = createTextElement(
-            'p',
-            '📅 Start Date: ' + med.start_date
-        );
-
-        const endDate = createTextElement(
-            'p',
-            '📅 End Date: ' + med.end_date
-        );
-
         return [
-            name,
-            dosage,
-            frequency,
-            startDate,
-            endDate
+
+            createTextElement(
+                'h3',
+                '💊 ' + med.med_name
+            ),
+
+            createTextElement(
+                'p',
+                'Dosage: ' + med.dosage + ' ' + med.dosage_unit
+            ),
+
+            createTextElement(
+                'p',
+                'Frequency: ' + med.times_per_day + ' time(s) per day'
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Start Date: ' + med.start_date
+            ),
+
+            createTextElement(
+                'p',
+                '📅 End Date: ' + med.end_date
+            )
+
         ];
     },
-
 
     validate: function(data)
     {
@@ -1375,33 +1617,25 @@ setupCareModule({
 setupCareModule({
 
     singular: 'Allergy',
-
     plural: 'allergies',
-
     emoji: '⚠️',
 
     primaryKey: 'al_id',
 
     baseUrl: '/allergy',
-
     getUrl: `/allergy/pet/id/${petId}`,
 
     cardId: 'allergiesCard',
-
     sectionId: 'allergiesSection',
-
     listId: 'allergiesList',
 
     addButtonId: 'addAllergyButton',
 
     modalId: 'allergyModal',
-
     modalTitleId: 'allergyModalTitle',
-
     closeButtonId: 'closeAllergyModal',
 
     formId: 'allergyForm',
-
     errorId: 'allergyError',
 
     cardClass: 'allergy-card',
@@ -1412,32 +1646,28 @@ setupCareModule({
         'severity'
     ],
 
-
     renderRecord: function(allergy)
     {
-        const name = createTextElement(
-            'h3',
-            '⚠️ ' + allergy.al_name
-        );
-
-        const type = createTextElement(
-            'p',
-            'Allergy Type: ' + allergy.al_type
-        );
-
-        const severity = createTextElement(
-            'p',
-            allergy.severity,
-            'allergy-severity ' + allergy.severity.toLowerCase()
-        );
-
         return [
-            name,
-            type,
-            severity
+
+            createTextElement(
+                'h3',
+                '⚠️ ' + allergy.al_name
+            ),
+
+            createTextElement(
+                'p',
+                'Allergy Type: ' + allergy.al_type
+            ),
+
+            createTextElement(
+                'p',
+                allergy.severity,
+                'allergy-severity ' + allergy.severity.toLowerCase()
+            )
+
         ];
     },
-
 
     validate: function(data)
     {
@@ -1469,33 +1699,25 @@ setupCareModule({
 setupCareModule({
 
     singular: 'Feeding Schedule',
-
     plural: 'feeding schedules',
-
     emoji: '🍖',
 
     primaryKey: 'sc_id',
 
     baseUrl: '/feeding_schedule',
-
     getUrl: `/feeding_schedule/pet/id/${petId}`,
 
     cardId: 'feedingCard',
-
     sectionId: 'feedingSection',
-
     listId: 'feedingList',
 
     addButtonId: 'addFeedingButton',
 
     modalId: 'feedingModal',
-
     modalTitleId: 'feedingModalTitle',
-
     closeButtonId: 'closeFeedingModal',
 
     formId: 'feedingForm',
-
     errorId: 'feedingError',
 
     cardClass: 'feeding-card',
@@ -1508,44 +1730,35 @@ setupCareModule({
         'feeding_time'
     ],
 
-
-    // DISPLAY FEEDING SCHEDULE
-
     renderRecord: function(feeding)
     {
-        const name = createTextElement(
-            'h3',
-            '🍖 ' + feeding.food_name
-        );
-
-        const type = createTextElement(
-            'p',
-            'Food Type: ' + feeding.food_type
-        );
-
-        const quantity = createTextElement(
-            'p',
-            'Quantity: ' +
-            feeding.quantity + ' ' +
-            feeding.quantity_unit
-        );
-
-        const time = createTextElement(
-            'p',
-            '🕒 Feeding Time: ' + feeding.feeding_time,
-            'feeding-time'
-        );
-
         return [
-            name,
-            type,
-            quantity,
-            time
+
+            createTextElement(
+                'h3',
+                '🍖 ' + feeding.food_name
+            ),
+
+            createTextElement(
+                'p',
+                'Food Type: ' + feeding.food_type
+            ),
+
+            createTextElement(
+                'p',
+                'Quantity: ' +
+                feeding.quantity + ' ' +
+                feeding.quantity_unit
+            ),
+
+            createTextElement(
+                'p',
+                '🕒 Feeding Time: ' + feeding.feeding_time,
+                'feeding-time'
+            )
+
         ];
     },
-
-
-    // VALIDATE FEEDING SCHEDULE
 
     validate: function(data)
     {
@@ -1577,6 +1790,216 @@ setupCareModule({
 
         return null;
     }
+
+});
+
+
+// ========================================
+// ACTIVITIES CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Activity',
+    plural: 'activities',
+    emoji: '🎾',
+
+    primaryKey: 'act_id',
+
+    baseUrl: '/activity',
+    getUrl: `/activity/pet/id/${petId}`,
+
+    cardId: 'activitiesCard',
+    sectionId: 'activitiesSection',
+    listId: 'activitiesList',
+
+    addButtonId: 'addActivityButton',
+
+    modalId: 'activityModal',
+    modalTitleId: 'activityModalTitle',
+    closeButtonId: 'closeActivityModal',
+
+    formId: 'activityForm',
+    errorId: 'activityError',
+
+    cardClass: 'activity-card',
+
+    fields: [
+        'act_type',
+        'act_date',
+        'act_time',
+        'duration'
+    ],
+
+
+    // DISPLAY ACTIVITY INFORMATION
+
+    renderRecord: function(activity)
+    {
+        return [
+
+            createTextElement(
+                'h3',
+                '🎾 ' + activity.act_type
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Date: ' + activity.act_date
+            ),
+
+            createTextElement(
+                'p',
+                '🕒 Time: ' + activity.act_time
+            ),
+
+            createTextElement(
+                'p',
+                'Duration: ' + activity.duration + ' min',
+                'activity-duration'
+            )
+
+        ];
+    },
+
+
+    // VALIDATE ACTIVITY DATA
+
+    validate: function(data)
+    {
+        if(!data.act_type)
+        {
+            return 'Please enter an activity type';
+        }
+
+        if(!data.act_date)
+        {
+            return 'Please select an activity date';
+        }
+
+        if(!data.act_time)
+        {
+            return 'Please select an activity time';
+        }
+
+        if(!Number.isInteger(data.duration) ||
+           data.duration <= 0 ||
+           data.duration > 2147483647)
+        {
+            return 'Duration must be a valid positive whole number';
+        }
+
+        return null;
+    }
+
+});
+
+
+// ========================================
+// EXPENSES CONFIGURATION
+// ========================================
+
+setupCareModule({
+
+    singular: 'Expense',
+    plural: 'expenses',
+    emoji: '💰',
+
+    primaryKey: 'expense_id',
+
+    baseUrl: '/expense',
+    getUrl: `/expense/pet/id/${petId}`,
+
+    cardId: 'expensesCard',
+    sectionId: 'expensesSection',
+    listId: 'expensesList',
+
+    addButtonId: 'addExpenseButton',
+
+    modalId: 'expenseModal',
+    modalTitleId: 'expenseModalTitle',
+    closeButtonId: 'closeExpenseModal',
+
+    formId: 'expenseForm',
+    errorId: 'expenseError',
+
+    cardClass: 'expense-card',
+
+    fields: [
+        'expense_type',
+        'amount',
+        'expense_date',
+        'description'
+    ],
+
+
+    // DISPLAY EXPENSE INFORMATION
+
+    renderRecord: function(expense)
+    {
+        return [
+
+            createTextElement(
+                'h3',
+                '💰 ' + expense.expense_type
+            ),
+
+            createTextElement(
+                'p',
+                formatMoney(expense.amount),
+                'expense-amount'
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Date: ' + expense.expense_date
+            ),
+
+            createTextElement(
+                'p',
+                expense.description
+            )
+
+        ];
+    },
+
+
+    // VALIDATE EXPENSE DATA
+
+    validate: function(data)
+    {
+        if(!data.expense_type ||
+           data.expense_type.length > 50)
+        {
+            return 'Please enter an expense type of up to 50 characters';
+        }
+
+        if(!Number.isFinite(data.amount) ||
+           data.amount <= 0 ||
+           data.amount > 99999999.99)
+        {
+            return 'Please enter a valid positive amount';
+        }
+
+        if(!data.expense_date)
+        {
+            return 'Please select an expense date';
+        }
+
+        if(!data.description ||
+           data.description.length > 100)
+        {
+            return 'Please enter a description of up to 100 characters';
+        }
+
+        return null;
+    },
+
+
+    // REFRESH TOTAL AND MONTHLY EXPENSES
+    // AFTER LOADING, ADDING, EDITING OR DELETING
+
+    onRefresh: loadExpenseSummary
 
 });
 

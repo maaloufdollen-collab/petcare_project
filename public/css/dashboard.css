@@ -503,3 +503,495 @@ button {
     background: #82d3b4;
     transform: translateY(-2px);
 }
+/* ============================= */
+/* NOTIFICATION SYSTEM           */
+/* ============================= */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-button {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    background: white;
+    border: none;
+    border-radius: 18px;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(100, 80, 140, 0.08);
+    transition: all 0.2s ease;
+}
+
+.notification-button:hover {
+    background: #e5d9ff;
+    transform: translateY(-3px);
+}
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 20px;
+    background: #e97898;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #f7f3ff;
+}
+
+.notification-count[hidden] {
+    display: none;
+}
+
+/* NOTIFICATION DROPDOWN */
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: 75px;
+    right: 0;
+    width: 390px;
+    background: white;
+    border: 1px solid #e5d9ff;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(75, 50, 120, 0.18);
+    z-index: 100;
+    overflow: hidden;
+}
+
+.notification-dropdown.active {
+    display: block;
+}
+
+.notification-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee6fa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.notification-header h3 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+    font-size: 20px;
+}
+
+.notification-summary {
+    color: #978ca5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.notification-list {
+    padding: 15px;
+    max-height: 430px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 16px;
+    background: #faf6ff;
+}
+
+.notification-item.vaccination {
+    background: #e5f7ed;
+}
+
+.notification-item.appointment {
+    background: #fff5d6;
+}
+
+.notification-item.medication {
+    background: #f0e7ff;
+}
+
+.notification-item.feeding {
+    background: #fff3e6;
+}
+
+.notification-item.manual {
+    background: #ffe8ef;
+}
+
+.notification-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-content h4 {
+    margin: 0 0 6px;
+    color: #674e96;
+    font-size: 15px;
+}
+
+.notification-content .notification-message {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #655776;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.notification-date {
+    display: block;
+    font-size: 11px;
+    color: #81748f;
+    margin-bottom: 10px;
+}
+
+.notification-complete {
+    background: #c9f0df;
+    color: #315b50;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.notification-complete:hover {
+    background: #9adfc4;
+}
+
+.notification-complete:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.notification-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #978ca5;
+}
+
+.notification-empty span {
+    font-size: 45px;
+}
+
+.notification-empty h4 {
+    margin: 12px 0 5px;
+    color: #7353a5;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.notification-empty p {
+    font-size: 13px;
+}
+
+.notification-footer {
+    border-top: 1px solid #eee6fa;
+    padding: 13px;
+    text-align: center;
+    color: #978ca5;
+    font-size: 11px;
+}
+
+.notification-error {
+    color: #c94b65;
+    font-size: 12px;
+    padding: 10px 15px;
+    margin: 0;
+}
+
+.notification-error:empty {
+    display: none;
+}
+
+/* NOTIFICATIONS RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .topbar-actions {
+        gap: 10px;
+    }
+
+    .notification-button {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .topbar-actions .avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+    }
+
+    .notification-dropdown {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        width: calc(100vw - 40px);
+        max-width: 390px;
+    }
+
+    .notification-list {
+        max-height: 50vh;
+    }
+}
+/* DASHBOARD SUMMARY NUMBERS */
+
+.stat-number {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #54466d;
+    margin: 8px 0;
+}
+
+/* DASHBOARD RECORDS */
+
+.dashboard-record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.dashboard-record {
+    padding: 18px;
+    border-radius: 16px;
+    background: #faf6ff;
+}
+
+.dashboard-record.appointment-record {
+    background: #fff5d6;
+}
+
+.dashboard-record.vaccination-record {
+    background: #e5f7ed;
+}
+
+.dashboard-record.medication-record {
+    background: #f0e7ff;
+}
+
+.dashboard-record h4 {
+    color: #674e96;
+    margin: 0 0 10px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-record p {
+    margin: 6px 0;
+    color: #655776;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-record-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: white;
+    color: #39765d;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.dashboard-record-status.overdue {
+    background: #ffced9;
+    color: #9d4568;
+}
+
+.dashboard-profile-link {
+    display: block;
+    color: #7353a5;
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+.dashboard-profile-link:hover {
+    text-decoration: underline;
+}
+
+.dashboard-empty {
+    background: #faf6ff;
+    border: 1px dashed #dfd0f8;
+    border-radius: 15px;
+    padding: 25px 15px;
+    text-align: center;
+    color: #9b8aad;
+    font-size: 14px;
+}
+
+.dashboard-empty span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.dashboard-error {
+    background: #ffe8ef;
+    color: #9d4568;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+/* MANUAL REMINDER CREATION */
+
+.manual-reminder-section {
+    padding: 15px;
+    border-top: 1px solid #e5d9ff;
+}
+
+.add-reminder-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #e5d9ff;
+    color: #7353a5;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-reminder-button:hover {
+    background: #d5c2fa;
+}
+
+.manual-reminder-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    background: #faf6ff;
+    border-radius: 15px;
+}
+
+.manual-reminder-form[hidden] {
+    display: none;
+}
+
+.manual-reminder-form h3 {
+    color: #7353a5;
+    font-family: 'Quicksand', sans-serif;
+    margin: 0 0 10px;
+}
+
+.manual-reminder-form label {
+    color: #655380;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.manual-reminder-form input,
+.manual-reminder-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 10px;
+    background: white;
+    color: #54466d;
+    font: inherit;
+    outline: none;
+}
+
+.manual-reminder-form input:focus,
+.manual-reminder-form textarea:focus {
+    border-color: #9c7bce;
+}
+
+.manual-reminder-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.manual-reminder-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.save-reminder-button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #9adfc4;
+    color: #315b50;
+    font-weight: 700;
+}
+
+.save-reminder-button:hover {
+    background: #82d3b4;
+}
+
+.save-reminder-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cancel-reminder-button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ffced9;
+    color: #9d4568;
+    font-weight: 700;
+}
+
+.cancel-reminder-button:hover {
+    background: #ffb5c8;
+}
+
+.manual-reminder-form .manual-reminder-error {
+    color: #c94b65;
+    font-size: 13px;
+    margin: 0;
+}
+
+.notification-dropdown {
+    max-height: 85vh;
+    overflow-y: auto;
+}

@@ -13,6 +13,7 @@ router.get('/upcoming',reminderController.getUpcoming);
 router.get('/:id',validateId,reminderController.getById);
 
 router.post("/",reminderController.create);
+router.post('/generate',reminderController.generateAutomaticReminders);
 
 router.patch("/:id",validateId,reminderController.updateReminder);
 

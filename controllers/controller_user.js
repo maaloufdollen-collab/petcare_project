@@ -21,11 +21,11 @@ async function getById(req,res)
     try{
         const id=req.validatedId;
         const result=await user_model.findUserById(id);
-        if(result.length===0)//no id found
+        if(!result)//no id found
         {
             return res.status(404).json({error:'User not found'});
         } 
-        res.json(result[0]);   
+        res.json(result);   
     }catch(err){
         res.status(500).json({error:'A database error occured'});
     }
@@ -104,12 +104,12 @@ async function forgotPass(req,res)
 
         const user=await user_model.findUserByEmail(email);
 
-        if(user.length===0)
+        if(!user)
         {
             return res.status(200).json({message:'user belonging to this email was not found'});
         }
 
-        const code=crypto.randomInt(0,10000).toString().padStart(6,'0');//crypto.randomInt it generates a random number between the two number we entered
+        const code=crypto.randomInt(0,1000000).toString().padStart(6,'0');//crypto.randomInt it generates a random number between the two number we entered
         //.toString().padStart(6,'0') makes sure that the code contains 6 digits
         const code_hash=crypto.createHash('sha256').update(code).digest('hex');//it hashes the verification code before storing it in the database
 

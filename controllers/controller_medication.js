@@ -42,11 +42,9 @@ async function getByPetId(req,res)
         const pet=await medication_model.checkPetOwner(id,user_id);
         if(!pet)
         {
-            returnres.status(404).json({error:'Pet not found'});
+            return res.status(404).json({error:'Pet not found'});
         }
         const result=await medication_model.findByPetId(id,user_id);
-        
-       
         res.json(result);
     }catch(err)
     {

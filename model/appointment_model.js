@@ -2,7 +2,7 @@ const pool = require('../config/db');
 
 async function findall(user_id)
 {
-     const apps=await pool.query(`SELECT a.* FROM "appointment" a JOIN "pets" p ON a.p_id=p.p_id WHERE p.user_id=$1`,[user_id]);
+     const apps=await pool.query(`SELECT a.ap_id,TO_CHAR(a.ap_date,'YYYY-MM-DD') AS ap_date,a.reason,a.status,a.p_id FROM "appointment" a JOIN "pets" p ON a.p_id=p.p_id WHERE p.user_id=$1`,[user_id]);
      return apps.rows;
 }
 
