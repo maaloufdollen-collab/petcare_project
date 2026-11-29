@@ -963,3 +963,115 @@ a.care-card {
         flex-wrap: wrap;
     }
 }
+/* ========================================
+   MEDICAL RECORDS SECTION
+======================================== */
+
+#medicalRecordsCard {
+    cursor: pointer;
+}
+
+.medical-records {
+    background: #dceaf7;
+}
+
+#medicalRecordsSection {
+    margin-top: 35px;
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(115,83,165,.08);
+}
+
+#medicalRecordsSection h2 {
+    font-family: 'Quicksand', sans-serif;
+    color: #7353a5;
+    margin: 0;
+}
+
+#medicalRecordsList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(280px, 100%), 1fr)
+    );
+    gap: 20px;
+}
+
+
+/* MEDICAL RECORD CARD */
+
+.medical-record-card {
+    background: #eaf3fc;
+    border-radius: 18px;
+    padding: 22px;
+    overflow-wrap: anywhere;
+}
+
+.medical-record-card h3 {
+    color: #52769c;
+    margin-top: 0;
+}
+
+.medical-record-card p {
+    font-size: 14px;
+    color: #54466d;
+    white-space: pre-wrap;
+}
+
+.record-veterinarian {
+    font-weight: 700;
+}
+
+
+/* MEDICAL RECORD FORM */
+
+#medicalRecordForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#medicalRecordForm label {
+    font-weight: 600;
+    color: #655380;
+}
+
+#medicalRecordForm input,
+#medicalRecordForm select,
+#medicalRecordForm textarea {
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #54466d;
+    font: inherit;
+    width: 100%;
+}
+
+#medicalRecordForm input:focus,
+#medicalRecordForm select:focus,
+#medicalRecordForm textarea:focus {
+    outline: none;
+    border-color: #a58ad8;
+}
+
+#medicalRecordForm textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 500px) {
+
+    #medicalRecordsSection {
+        padding: 20px;
+    }
+
+    #medicalRecordsSection .appointment-heading {
+        flex-wrap: wrap;
+    }
+
+}

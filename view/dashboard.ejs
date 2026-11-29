@@ -23,6 +23,7 @@
             <a href="/user/dashboard#appointments">📅 Appointments</a>
             <a href="/user/dashboard#vaccinations">💉 Vaccinations</a>
             <a href="/user/dashboard#medications">💊 Medications</a>
+            <a href="/user/dashboard#veterinarians">🩺 Veterinarians</a>
         </nav>
 
         <button id="logoutButton" class="logout">
@@ -457,7 +458,38 @@
             </section>
 
         </div>
+<!-- VETERINARIANS -->
 
+<section id="veterinarians" class="content-card">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>🩺 Veterinarians</h2>
+            <p>Find trusted doctors for your furry friends.</p>
+        </div>
+
+        <button type="button"
+                id="addVetButton"
+                class="add-button">
+
+            + Add Vet
+
+        </button>
+
+    </div>
+
+    <p id="vetListError" class="form-error"></p>
+
+    <div id="vetList" class="vet-grid">
+
+        <div class="dashboard-empty">
+            Loading veterinarians...
+        </div>
+
+    </div>
+
+</section>
     </main>
 
 </div>
@@ -549,7 +581,87 @@
     </div>
 
 </div>
+<!-- ADD VETERINARIAN MODAL -->
 
+<div id="vetModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2>🩺 Add a Veterinarian</h2>
+
+            <button type="button"
+                    id="closeVetModal"
+                    class="close-button">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <p>Add a veterinarian to our shared directory.</p>
+
+        <form id="vetForm">
+
+            <label for="vetName">Veterinarian Name</label>
+
+            <input type="text"
+                   id="vetName"
+                   maxlength="100"
+                   placeholder="Dr. Smith"
+                   required>
+
+
+            <label for="vetPhone">Phone Number</label>
+
+            <input type="tel"
+                   id="vetPhone"
+                   maxlength="20"
+                   placeholder="03123456"
+                   required>
+
+
+            <label for="vetEmail">Email Address</label>
+
+            <input type="email"
+                   id="vetEmail"
+                   maxlength="100"
+                   placeholder="doctor@example.com"
+                   required>
+
+
+            <label for="vetClinic">Clinic Name</label>
+
+            <input type="text"
+                   id="vetClinic"
+                   maxlength="100"
+                   required>
+
+
+            <label for="vetAddress">Address</label>
+
+            <input type="text"
+                   id="vetAddress"
+                   required>
+
+
+            <p id="vetFormError" class="form-error"></p>
+
+            <button type="submit"
+                    id="saveVetButton"
+                    class="add-button">
+
+                Save Veterinarian 🩺
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 
 <script>
 
@@ -2209,6 +2321,302 @@ manualReminderForm.addEventListener('submit', async event => {
     }
 
 });
+// ==========================================
+// VETERINARIANS
+// ==========================================
+
+const vetList = document.getElementById('vetList');
+
+const vetListError = document.getElementById('vetListError');
+
+const vetModal = document.getElementById('vetModal');
+
+const vetForm = document.getElementById('vetForm');
+
+const vetFormError = document.getElementById('vetFormError');
+
+const addVetButton = document.getElementById('addVetButton');
+
+const closeVetModal = document.getElementById('closeVetModal');
+
+const saveVetButton = document.getElementById('saveVetButton');
+
+let vetBusy = false;
+
+
+// ==========================================
+// VETERINARIAN API REQUESTS
+// ==========================================
+
+async function vetRequest(url, options = {})
+{
+    const response = await fetch(url, options);
+
+    const data = await response.json().catch(() => ({}));
+
+    if(response.status === 401)
+    {
+        window.location.href = '/login';
+
+        throw new Error('Please log in again.');
+    }
+
+    if(!response.ok)
+    {
+        throw new Error(
+            data.error || 'Unable to complete the request.'
+        );
+    }
+
+    return data;
+}
+
+
+// ==========================================
+// DISPLAY VETERINARIANS
+// ==========================================
+
+function displayVeterinarians(vets)
+{
+    vetList.innerHTML = '';
+
+    // Display a message if there are no veterinarians
+
+    if(vets.length === 0)
+    {
+        const empty = document.createElement('div');
+
+        empty.className = 'dashboard-empty';
+
+        empty.textContent = 'No veterinarians added yet.';
+
+        vetList.appendChild(empty);
+
+        return;
+    }
+
+
+    // Create a card for every veterinarian
+
+    vets.forEach(vet => {
+
+        const card = document.createElement('div');
+
+        card.className = 'vet-card';
+
+
+        const name = document.createElement('h3');
+
+        name.textContent = '🩺 ' + vet.vet_name;
+
+
+        const clinic = document.createElement('p');
+
+        clinic.className = 'vet-clinic';
+
+        clinic.textContent = vet.clinic_name;
+
+
+        const phone = document.createElement('p');
+
+        phone.textContent = '📞 ' + vet.phone;
+
+
+        const email = document.createElement('p');
+
+        email.textContent = '✉️ ' + vet.email;
+
+
+        const address = document.createElement('p');
+
+        address.textContent = '📍 ' + vet.address;
+
+
+        card.appendChild(name);
+
+        card.appendChild(clinic);
+
+        card.appendChild(phone);
+
+        card.appendChild(email);
+
+        card.appendChild(address);
+
+
+        vetList.appendChild(card);
+
+    });
+}
+
+
+// ==========================================
+// RETRIEVE ALL VETERINARIANS
+// ==========================================
+
+async function loadVeterinarians()
+{
+    vetListError.textContent = '';
+
+    try
+    {
+        const vets = await vetRequest('/veterinarian');
+
+        displayVeterinarians(vets);
+    }
+    catch(err)
+    {
+        vetList.innerHTML = '';
+
+        vetListError.textContent = err.message;
+    }
+}
+
+
+// ==========================================
+// OPEN ADD VETERINARIAN MODAL
+// ==========================================
+
+addVetButton.addEventListener('click', () => {
+
+    vetForm.reset();
+
+    vetFormError.textContent = '';
+
+    vetModal.classList.add('active');
+
+});
+
+
+// ==========================================
+// CLOSE VETERINARIAN MODAL
+// ==========================================
+
+closeVetModal.addEventListener('click', () => {
+
+    if(vetBusy)
+    {
+        return;
+    }
+
+    vetModal.classList.remove('active');
+
+});
+
+
+// Close when clicking outside the modal
+
+vetModal.addEventListener('click', event => {
+
+    if(event.target === vetModal && !vetBusy)
+    {
+        vetModal.classList.remove('active');
+    }
+
+});
+
+
+// ==========================================
+// CREATE VETERINARIAN
+// ==========================================
+
+vetForm.addEventListener('submit', async event => {
+
+    event.preventDefault();
+
+    if(vetBusy)
+    {
+        return;
+    }
+
+    vetFormError.textContent = '';
+
+
+    // Retrieve the information entered by the user
+
+    const vetData = {
+
+        vet_name: document.getElementById('vetName').value.trim(),
+
+        phone: document.getElementById('vetPhone').value.trim(),
+
+        email: document.getElementById('vetEmail').value.trim(),
+
+        clinic_name: document.getElementById('vetClinic').value.trim(),
+
+        address: document.getElementById('vetAddress').value.trim()
+
+    };
+
+
+    // Make sure all fields contain information
+
+    if(!vetData.vet_name ||
+       !vetData.phone ||
+       !vetData.email ||
+       !vetData.clinic_name ||
+       !vetData.address)
+    {
+        vetFormError.textContent = 'All fields are required.';
+
+        return;
+    }
+
+
+    vetBusy = true;
+
+    saveVetButton.disabled = true;
+
+    saveVetButton.textContent = 'Saving...';
+
+
+    try
+    {
+        // Send the new veterinarian to the backend
+
+        await vetRequest('/veterinarian', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify(vetData)
+
+        });
+
+
+        // Close the modal after successful creation
+
+        vetModal.classList.remove('active');
+
+        vetForm.reset();
+
+
+        // Refresh the veterinarian directory
+
+        await loadVeterinarians();
+
+    }
+    catch(err)
+    {
+        vetFormError.textContent = err.message;
+    }
+    finally
+    {
+        vetBusy = false;
+
+        saveVetButton.disabled = false;
+
+        saveVetButton.textContent = 'Save Veterinarian 🩺';
+    }
+
+});
+
+
+// Load veterinarians when the dashboard opens
+
+loadVeterinarians();
 </script>
 
 </body>

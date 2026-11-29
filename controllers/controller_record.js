@@ -99,7 +99,7 @@ async function create(req, res)
         //here we are assigning what the user sends to each parameter
         const {prev_treatments, diagnosis, visit_date, p_id, vet_id} = req.body;
         const user_id = req.session.user_id;
-        if(!prev_treatments || !diagnosis || !visit_date || !p_id || !vet_id) //if the user didnt enter one parameter
+        if(!diagnosis || !visit_date || !p_id || !vet_id) //if the user didnt enter one parameter
         {
             return res.status(400).json({error:'Missing fields'});
         }
@@ -116,7 +116,7 @@ async function create(req, res)
             return res.status(404).json({error:'Veterinarian not found'});
         }
         //insert in the database table what the user enters
-        const new_record = await record_model.createRec(prev_treatments, diagnosis, visit_date, p_id, vet_id);
+        const new_record = await record_model.createRec(prev_treatments??null, diagnosis, visit_date, p_id, vet_id);
         res.status(201).json(new_record); //status 201 means created
     }catch(err){
         res.status(500).json({error:'A database error occured'});

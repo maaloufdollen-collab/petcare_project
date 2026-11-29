@@ -103,6 +103,11 @@
             <h3>Expenses</h3>
             <p>Track your pet's spending</p>
         </div>
+        <div class="care-card medical-records" id="medicalRecordsCard">
+    <span>📋</span>
+    <h3>Medical Records</h3>
+    <p>Manage your pet's medical history</p>
+</div>
 
     </div>
 
@@ -223,40 +228,83 @@
 
     <!-- EXPENSES SECTION -->
 
-    <div id="expensesSection" style="display: none;">
+<div id="expensesSection" style="display: none;">
 
-        <div class="appointment-heading">
+    <div class="appointment-heading">
 
-            <h2>💰 Expenses</h2>
+        <h2>💰 Expenses</h2>
 
-            <button id="addExpenseButton" class="add-button">
-                + Add Expense
-            </button>
+        <button id="addExpenseButton" class="add-button">
+            + Add Expense
+        </button>
 
-        </div>
+    </div>
 
-        <!-- EXPENSE SUMMARY -->
+    <!-- EXPENSE SUMMARY -->
 
-        <div class="expense-summary">
+    <div class="expense-summary">
 
-            <div class="expense-summary-box total-expenses-box">
+        <div class="expense-summary-box total-expenses-box">
 
-                <h3>Total Expenses</h3>
+            <h3>Total Expenses</h3>
 
-                <p id="totalExpenses">—</p>
-
-            </div>
-
-            <div class="expense-summary-box monthly-expenses-box">
-
-                <h3>This Month</h3>
-
-                <p id="monthlyExpenses">—</p>
-
-            </div>
+            <p id="totalExpenses">—</p>
 
         </div>
 
+        <div class="expense-summary-box monthly-expenses-box">
+
+            <h3>This Month</h3>
+
+            <p id="monthlyExpenses">—</p>
+
+        </div>
+
+    </div>
+
+    <p id="expenseSummaryError" class="form-error"></p>
+
+    <div id="expensesList"></div>
+
+</div>
+
+
+<!-- MEDICAL RECORDS SECTION -->
+
+<div id="medicalRecordsSection" style="display: none;">
+
+    <div class="appointment-heading">
+
+        <h2>📋 Medical Records</h2>
+
+        <button id="addMedicalRecordButton" class="add-button">
+            + Add Medical Record
+        </button>
+
+    </div>
+
+    <div id="medicalRecordsList"></div>
+
+</div>
+
+</div>
+<!-- MEDICAL RECORDS SECTION -->
+
+<div id="medicalRecordsSection" style="display: none;">
+
+    <div class="appointment-heading">
+
+        <h2>📋 Medical Records</h2>
+
+        <button id="addMedicalRecordButton" class="add-button">
+            + Add Medical Record
+        </button>
+
+    </div>
+
+    <div id="medicalRecordsList"></div>
+
+</div>
         <p id="expenseSummaryError" class="form-error"></p>
 
         <div id="expensesList"></div>
@@ -718,7 +766,70 @@
 
 </div>
 
+<!-- ========================================
+     MEDICAL RECORD MODAL
+======================================== -->
 
+<div id="medicalRecordModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-heading">
+
+            <h2 id="medicalRecordModalTitle">
+                📋 Add Medical Record
+            </h2>
+
+            <button type="button"
+                    id="closeMedicalRecordModal"
+                    class="close-button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="medicalRecordForm">
+
+            <label for="diagnosis">Diagnosis</label>
+
+            <textarea id="diagnosis"
+                      placeholder="Enter diagnosis"
+                      required></textarea>
+
+            <label for="prev_treatments">
+                Previous Treatments (Optional)
+            </label>
+
+            <textarea id="prev_treatments"
+                      placeholder="Enter previous treatments"></textarea>
+
+            <label for="visit_date">Visit Date</label>
+
+            <input type="date"
+                   id="visit_date"
+                   required>
+
+            <label for="vet_id">Veterinarian</label>
+
+            <select id="vet_id" required>
+
+                <option value="">
+                    Select a veterinarian
+                </option>
+
+            </select>
+
+            <p id="medicalRecordError" class="form-error"></p>
+
+            <button type="submit" class="add-button">
+                Save Medical Record
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
 <script>
 
 // ========================================
@@ -791,7 +902,8 @@ const careSections = [
     'allergiesSection',
     'feedingSection',
     'activitiesSection',
-    'expensesSection'
+    'expensesSection',
+    'medicalRecordsSection'
 
 ];
 
@@ -910,7 +1022,69 @@ async function loadExpenseSummary()
     }
 }
 
+// ========================================
+// LOAD VETERINARIANS
+// ========================================
 
+let veterinarians = [];
+
+async function loadVeterinarians()
+{
+    const response = await fetch('/veterinarian');
+
+    if(!response.ok)
+    {
+        throw new Error('Unable to load veterinarians');
+    }
+
+    veterinarians = await response.json();
+
+    const select = document.getElementById('vet_id');
+
+    select.innerHTML = '';
+
+    const defaultOption = document.createElement('option');
+
+    defaultOption.value = '';
+
+    defaultOption.textContent =
+        veterinarians.length === 0
+            ? 'No veterinarians available'
+            : 'Select a veterinarian';
+
+    select.appendChild(defaultOption);
+
+    // Add every veterinarian to the dropdown
+
+    veterinarians.forEach(vet => {
+
+        const option = document.createElement('option');
+
+        option.value = vet.vet_id;
+
+        option.textContent =
+            vet.vet_name + ' - ' + vet.clinic_name;
+
+        select.appendChild(option);
+
+    });
+}
+
+
+// ========================================
+// GET VETERINARIAN NAME
+// ========================================
+
+function getVeterinarianName(vet_id)
+{
+    const vet = veterinarians.find(
+        vet => Number(vet.vet_id) === Number(vet_id)
+    );
+
+    return vet
+        ? vet.vet_name
+        : 'Veterinarian #' + vet_id;
+}
 // ========================================
 // REUSABLE CRUD FUNCTION
 // ========================================
@@ -954,10 +1128,16 @@ function setupCareModule(config)
     {
         try {
 
-            list.textContent = 'Loading...';
+          list.textContent = 'Loading...';
 
-            const response = await fetch(config.getUrl);
+// Load additional information if required
 
+if(typeof config.beforeLoad === 'function')
+{
+    await config.beforeLoad();
+}
+
+const response = await fetch(config.getUrl);
             if(!response.ok)
             {
                 const result = await response.json();
@@ -1019,32 +1199,51 @@ function setupCareModule(config)
 
                 editButton.classList.add('edit-button');
 
-                editButton.addEventListener('click', () => {
+                editButton.addEventListener('click', async () => {
 
-                    if(saving)
-                    {
-                        return;
-                    }
+    if(saving)
+    {
+        return;
+    }
 
-                    editingId = record[config.primaryKey];
+    editingId = record[config.primaryKey];
 
-                    form.reset();
+    form.reset();
 
-                    config.fields.forEach(field => {
+    error.textContent = '';
 
-                        document.getElementById(field).value =
-                            record[field] ?? '';
+    modalTitle.textContent =
+        `✏️ Edit ${config.singular}`;
 
-                    });
+    try {
 
-                    error.textContent = '';
+        // Load additional information if needed
 
-                    modalTitle.textContent =
-                        `✏️ Edit ${config.singular}`;
+        if(typeof config.beforeOpen === 'function')
+        {
+            await config.beforeOpen();
+        }
 
-                    modal.classList.add('active');
+        // Fill the form with existing information
 
-                });
+        config.fields.forEach(field => {
+
+            document.getElementById(field).value =
+                record[field] ?? '';
+
+        });
+
+        modal.classList.add('active');
+
+    } catch(err) {
+
+        editingId = null;
+
+        alert('Unable to load form information');
+
+    }
+
+});
 
 
                 // ========================================
@@ -1165,25 +1364,38 @@ function setupCareModule(config)
     // OPEN ADD MODAL
     // ========================================
 
-    addButton.addEventListener('click', () => {
+    addButton.addEventListener('click', async () => {
 
-        if(saving)
+    if(saving)
+    {
+        return;
+    }
+
+    editingId = null;
+
+    form.reset();
+
+    error.textContent = '';
+
+    modalTitle.textContent =
+        `${config.emoji} Add ${config.singular}`;
+
+    try {
+
+        if(typeof config.beforeOpen === 'function')
         {
-            return;
+            await config.beforeOpen();
         }
-
-        editingId = null;
-
-        form.reset();
-
-        error.textContent = '';
-
-        modalTitle.textContent =
-            `${config.emoji} Add ${config.singular}`;
 
         modal.classList.add('active');
 
-    });
+    } catch(err) {
+
+        alert('Unable to load form information');
+
+    }
+
+});
 
 
     // ========================================
@@ -2002,7 +2214,110 @@ setupCareModule({
     onRefresh: loadExpenseSummary
 
 });
+// ========================================
+// MEDICAL RECORDS CONFIGURATION
+// ========================================
 
+setupCareModule({
+
+    singular: 'Medical Record',
+    plural: 'medical records',
+    emoji: '📋',
+
+    primaryKey: 'mr_id',
+
+    baseUrl: '/record',
+    getUrl: `/record/pet/id/${petId}`,
+
+    cardId: 'medicalRecordsCard',
+    sectionId: 'medicalRecordsSection',
+    listId: 'medicalRecordsList',
+
+    addButtonId: 'addMedicalRecordButton',
+
+    modalId: 'medicalRecordModal',
+    modalTitleId: 'medicalRecordModalTitle',
+    closeButtonId: 'closeMedicalRecordModal',
+
+    formId: 'medicalRecordForm',
+    errorId: 'medicalRecordError',
+
+    cardClass: 'medical-record-card',
+
+    fields: [
+        'diagnosis',
+        'prev_treatments',
+        'visit_date',
+        'vet_id'
+    ],
+
+
+    // LOAD VETERINARIANS
+
+    beforeLoad: loadVeterinarians,
+
+    beforeOpen: loadVeterinarians,
+
+
+    // DISPLAY MEDICAL RECORD INFORMATION
+
+    renderRecord: function(record)
+    {
+        return [
+
+            createTextElement(
+                'h3',
+                '📋 ' + record.diagnosis
+            ),
+
+            createTextElement(
+                'p',
+                '📅 Visit Date: ' + record.visit_date
+            ),
+
+            createTextElement(
+                'p',
+                '🩺 Veterinarian: ' +
+                getVeterinarianName(record.vet_id),
+                'record-veterinarian'
+            ),
+
+            createTextElement(
+                'p',
+                'Previous Treatments: ' +
+                (record.prev_treatments || 'None')
+            )
+
+        ];
+    },
+
+
+    // VALIDATE MEDICAL RECORD DATA
+
+    validate: function(data)
+    {
+        if(!data.diagnosis)
+        {
+            return 'Please enter a diagnosis';
+        }
+
+        if(!data.visit_date)
+        {
+            return 'Please select a visit date';
+        }
+
+        data.vet_id = Number(data.vet_id);
+
+        if(!Number.isInteger(data.vet_id) ||
+           data.vet_id <= 0)
+        {
+            return 'Please select a valid veterinarian';
+        }
+
+        return null;
+    }
+
+});
 </script>
 
 </body>
