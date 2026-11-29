@@ -9,13 +9,32 @@ const requireSelfOrAdmin=require('../middlewares/requireSelfOrAdmin.js');
 const userController= require('../controllers/controller_user');
 const validateId=require('../middlewares/validateId');
 const authController=require('../controllers/controller_authorization.js');
+const {rateLimit}=require('express-rate-limit');
+
+// Limit password reset email requests
+const forgotPasswordLimiter=rateLimit({
+    windowMs:15*60*1000,
+    max:5,
+    message:{
+        error:'Too many requests. Please try again in 15 minutes.'
+    }
+});
+
+// Limit verification code attempts
+const resetPasswordLimiter=rateLimit({
+    windowMs:15*60*1000,
+    max:10,
+    message:{
+        error:'Too many attempts. Please try again in 15 minutes.'
+    }
+});
 
 router.post('/login',authController.login);
 router.post('/logout',requireAuth,authController.logout);
 router.post("/",authController.signup);
-router.post("/forgot-password",userController.forgotPass);//sends the verfication code but doesnt change the user's password
+router.post("/forgot-password",forgotPasswordLimiter,userController.forgotPass);
 
-router.patch("/reset-password",userController.resetPass);//in case the user forgot their password
+router.patch("/reset-password",resetPasswordLimiter,userController.resetPass);
 
 router.use(requireAuth);
 

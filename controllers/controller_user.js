@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');//its for hashed password
 const user_model = require('../model/user_model');
 const pet_model=require('../model/pet_model');
+const {sendVerificationCode}=require('../config/mailer');
 const crypto = require('crypto');
 
 async function getall (req, res) 
@@ -95,11 +96,20 @@ async function changePass(req,res)
 async function forgotPass(req,res)
 {
     try{
-        const {email}=req.body;
+        const {email:enteredEmail}=req.body;
 
-        if(!email)
+        //Check if the user entered an email
+        if(typeof enteredEmail!=='string'||!enteredEmail.trim())
         {
-            return res.status(400).json({error:'Email is required'});
+            return res.status(400).json({error:'email is required'});
+        }
+
+        //Normalize the email
+        const email=enteredEmail.trim().toLowerCase();
+        //Validate email format
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        {
+            return res.status(400).json({error:'Invalid email address'});
         }
 
         const user=await user_model.findUserByEmail(email);
@@ -109,16 +119,15 @@ async function forgotPass(req,res)
             return res.status(200).json({message:'user belonging to this email was not found'});
         }
 
+        //Generate a random six-digit verification code
         const code=crypto.randomInt(0,1000000).toString().padStart(6,'0');//crypto.randomInt it generates a random number between the two number we entered
         //.toString().padStart(6,'0') makes sure that the code contains 6 digits
         const code_hash=crypto.createHash('sha256').update(code).digest('hex');//it hashes the verification code before storing it in the database
 
         await user_model.saveChangedPass(email,code_hash);
 
-        if(process.env.NODE_ENV!=='production')
-        {
-            console.log('Verification code:',code);
-        }
+        await sendVerificationCode(email,code);
+
         res.status(200).json({message:'A verification code was sent to the entered email'});
     }catch(err)
     {
@@ -129,19 +138,26 @@ async function forgotPass(req,res)
 
 async function resetPass(req,res) {
     try{
-        const {email,code,new_password}=req.body;
+        const {email:enteredEmail,code,new_password}=req.body;
 
-        if(!email||!code||!new_password)
+        //Validate required fields
+        if(typeof enteredEmail!=='string'||!enteredEmail.trim()||!code||!new_password)
         {
-            return res.status(400).json({error:'Missing fields'});
+            return res.status(400).json({error:'Must enter all the required fields'});
+        }
+        //Normalize the email
+        const email=enteredEmail.trim().toLocaleLowerCase();
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+        {
+            return res.status(400).json({error:'Invalid email address'});
         }
 
-        if(new_password.length<8)
+        if(typeof new_password!=='string'||new_password.length<8)
         {
-            return res.status(400).json({error:'Your password must be at least 8 characters'});
+            return res.status(400).json({error:'Password must be at least 8 characters'});
         }
 
-        if(typeof code!=='string' || !/^\d{6}$/.test(code))
+        if(typeof code!=='string'||!/^\d{6}$/.test(code))
         {
             return res.status(400).json({error:'Invalid verification code'});
         }
@@ -163,9 +179,10 @@ async function resetPass(req,res) {
          return res.status(400).json({error:'Verification code expired'});
         }
 
+        //hash the entered verification code
         const code_hash=crypto.createHash('sha256').update(code).digest('hex');
 
-             if(code_hash!==user.reset_code_hash)
+        if(code_hash!==user.reset_code_hash)
         {
         await user_model.countincorrecttries(email);
         
@@ -179,9 +196,7 @@ async function resetPass(req,res) {
             return res.status(400).json({error:'Invalid or expired verification code'});
         }
 
-        res.status(200).json({
-            message:'Password reset successfully'
-        });
+        res.status(200).json({message:'Password reset successfully'});
     }catch(err)
     {
         console.error(err);

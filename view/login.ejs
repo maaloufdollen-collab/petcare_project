@@ -5,89 +5,632 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | Pet Care Manager</title>
     <link rel="stylesheet" href="/css/auth.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .success-message {
+            background: #e1f7ec;
+            color: #36775b;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .success-message:empty {
+            display: none;
+        }
+
+        .recovery-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .recovery-links a {
+            color: #8065ae;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
 </head>
+
 <body>
-    <main class="auth-container">
-        <section class="welcome-panel">
-            <div class="brand">🐾 Pet Care Manager</div>
-            <h1>Every paw deserves a little love.</h1>
-            <p>
-                Keep your furry friends healthy, happy,
-                and cared for—all in one cozy place.
+
+<main class="auth-container">
+
+    <!-- Welcome panel -->
+    <section class="welcome-panel">
+
+        <div class="brand">🐾 Pet Care Manager</div>
+
+        <h1>Every paw deserves a little love.</h1>
+
+        <p>
+            Keep your furry friends healthy, happy,
+            and cared for—all in one cozy place.
+        </p>
+
+        <div class="pet-art">🐶 🐱</div>
+
+        <div class="welcome-note">
+            Made with love for little paws ♡
+        </div>
+
+    </section>
+
+    <section class="form-panel">
+
+        <!-- ================= LOGIN ================= -->
+
+        <div class="form-card" id="loginCard">
+
+            <div class="paw-icon">🐾</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Your furry friends missed you.
             </p>
-            <div class="pet-art">🐶 🐱</div>
-            <div class="welcome-note">Made with love for little paws ♡</div>
-        </section>
 
-        <section class="form-panel">
-            <div class="form-card">
-                <div class="paw-icon">🐾</div>
-                <h2>Welcome Back!</h2>
-                <p class="subtitle">Your furry friends missed you.</p>
+            <form id="loginForm">
 
-                <form id="loginForm">
-                    <label for="email">Email address</label>
-                    <input type="email" id="email"
-                           placeholder="you@example.com" required>
+                <label for="email">Email address</label>
 
-                    <label for="password">Password</label>
-                    <input type="password" id="password"
-                           placeholder="Enter your password" required>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    required
+                >
 
-                    <a href="#" class="forgot">Forgot password?</a>
+                <label for="password">Password</label>
 
-                    <p id="errorMessage" class="error-message"
-                       role="alert"></p>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
 
-                    <button type="submit">Log In 🐾</button>
-                </form>
+                <a href="#" class="forgot" id="forgotLink">
+                    Forgot password?
+                </a>
 
-                <p class="switch-page">
-                    New to our family?
-                    <a href="/signup">Create an account</a>
-                </p>
-            </div>
-        </section>
-    </main>
+                <p id="errorMessage"
+                   class="error-message"
+                   role="alert"></p>
 
-    <script>
-        document.getElementById('loginForm')
-        .addEventListener('submit', async (e) => {
-            e.preventDefault();
+                <p id="loginSuccess"
+                   class="success-message"
+                   role="status"></p>
 
-            const errorMessage =
-                document.getElementById('errorMessage');
+                <button type="submit">
+                    Log In 🐾
+                </button>
 
-            errorMessage.textContent = '';
+            </form>
 
-            try {
-                const response = await fetch('/user/login', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    credentials: 'same-origin',
-                    body: JSON.stringify({
-                        email: document.getElementById('email').value,
-                        password: document.getElementById('password').value
-                    })
-                });
+            <p class="switch-page">
+                New to our family?
+                <a href="/signup">Create an account</a>
+            </p>
 
-                const data = await response.json();
+        </div>
 
-                if (!response.ok) {
-                    errorMessage.textContent =
-                        data.error || 'Login failed';
-                    return;
-                }
 
-                window.location.href = '/user/dashboard';
+        <!-- ============= FORGOT PASSWORD ============= -->
 
-            } catch (err) {
-                errorMessage.textContent =
-                    'Unable to connect. Please try again.';
+        <div class="form-card" id="forgotCard" hidden>
+
+            <div class="paw-icon">💌</div>
+
+            <h2>Forgot Password?</h2>
+
+            <p class="subtitle">
+                Enter your email address to receive
+                a verification code.
+            </p>
+
+            <form id="forgotForm">
+
+                <label for="forgotEmail">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="you@example.com"
+                    required
+                >
+
+                <p id="forgotError"
+                   class="error-message"
+                   role="alert"></p>
+
+                <button type="submit" id="sendCodeButton">
+                    Send Verification Code
+                </button>
+
+            </form>
+
+            <p class="recovery-links">
+                <a href="#" id="forgotBackLink">
+                    Back to Login
+                </a>
+            </p>
+
+        </div>
+
+
+        <!-- ============= RESET PASSWORD ============= -->
+
+        <div class="form-card" id="resetCard" hidden>
+
+            <div class="paw-icon">🔐</div>
+
+            <h2>Reset Password</h2>
+
+            <p class="subtitle">
+                Enter the verification code and choose
+                a new password.
+            </p>
+
+            <p id="resetSuccess"
+               class="success-message"
+               role="status"></p>
+
+            <form id="resetForm">
+
+                <label for="resetEmail">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="resetEmail"
+                    readonly
+                    required
+                >
+
+                <label for="verificationCode">
+                    Verification code
+                </label>
+
+                <input
+                    type="text"
+                    id="verificationCode"
+                    placeholder="Enter six-digit code"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    required
+                >
+
+                <label for="newPassword">
+                    New password
+                </label>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmPassword">
+                    Confirm password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your new password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <p id="resetError"
+                   class="error-message"
+                   role="alert"></p>
+
+                <button type="submit" id="resetButton">
+                    Reset Password
+                </button>
+
+            </form>
+
+            <p class="recovery-links">
+                Didn't receive a code?
+                <a href="#" id="resendLink">
+                    Resend code
+                </a>
+            </p>
+
+            <p class="recovery-links">
+                <a href="#" id="resetBackLink">
+                    Back to Login
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+    // ================= GET ELEMENTS =================
+
+    const loginCard=document.getElementById('loginCard');
+    const forgotCard=document.getElementById('forgotCard');
+    const resetCard=document.getElementById('resetCard');
+
+    const loginForm=document.getElementById('loginForm');
+    const forgotForm=document.getElementById('forgotForm');
+    const resetForm=document.getElementById('resetForm');
+
+    const errorMessage=document.getElementById('errorMessage');
+    const forgotError=document.getElementById('forgotError');
+    const resetError=document.getElementById('resetError');
+
+    const loginSuccess=document.getElementById('loginSuccess');
+    const resetSuccess=document.getElementById('resetSuccess');
+
+    let recoveryEmail='';
+    let requestBusy=false;
+
+
+    // ================ SWITCH BETWEEN FORMS ================
+
+    function showCard(card)
+    {
+        // Hide all three cards
+        loginCard.hidden=true;
+        forgotCard.hidden=true;
+        resetCard.hidden=true;
+
+        // Display only the selected card
+        card.hidden=false;
+
+        // Clear previous messages
+        errorMessage.textContent='';
+        forgotError.textContent='';
+        resetError.textContent='';
+        loginSuccess.textContent='';
+        resetSuccess.textContent='';
+    }
+
+
+    // ================ LOGIN FUNCTIONALITY ================
+
+    loginForm.addEventListener('submit',async(e)=>
+    {
+        e.preventDefault();
+
+        errorMessage.textContent='';
+        loginSuccess.textContent='';
+
+        const button=loginForm.querySelector('button');
+
+        button.disabled=true;
+        button.textContent='Logging in...';
+
+        try
+        {
+            const response=await fetch('/user/login',{
+                method:'POST',
+
+                headers:{
+                    'Content-Type':'application/json'
+                },
+
+                credentials:'same-origin',
+
+                body:JSON.stringify({
+                    email:document.getElementById('email').value,
+                    password:document.getElementById('password').value
+                })
+            });
+
+            const data=await response.json();
+
+            if(!response.ok)
+            {
+                errorMessage.textContent=
+                    data.error||'Login failed';
+
+                return;
             }
+
+            window.location.href='/user/dashboard';
+        }
+        catch(err)
+        {
+            errorMessage.textContent=
+                'Unable to connect. Please try again.';
+        }
+        finally
+        {
+            button.disabled=false;
+            button.textContent='Log In 🐾';
+        }
+    });
+
+
+    // ================ OPEN FORGOT PASSWORD ================
+
+    document.getElementById('forgotLink')
+        .addEventListener('click',(e)=>
+    {
+        e.preventDefault();
+
+        // Reuse the email entered on the login form
+        document.getElementById('forgotEmail').value=
+            document.getElementById('email').value;
+
+        showCard(forgotCard);
+    });
+
+
+    // ================ BACK TO LOGIN ================
+
+    document.getElementById('forgotBackLink')
+        .addEventListener('click',(e)=>
+    {
+        e.preventDefault();
+
+        if(requestBusy) return;
+
+        showCard(loginCard);
+    });
+
+    document.getElementById('resetBackLink')
+        .addEventListener('click',(e)=>
+    {
+        e.preventDefault();
+
+        if(requestBusy) return;
+
+        resetForm.reset();
+
+        showCard(loginCard);
+    });
+
+
+    // ================ SEND VERIFICATION CODE ================
+
+    async function requestVerificationCode(email)
+    {
+        const response=await fetch('/user/forgot-password',{
+            method:'POST',
+
+            headers:{
+                'Content-Type':'application/json'
+            },
+
+            body:JSON.stringify({
+                email:email
+            })
         });
-    </script>
+
+        const data=await response.json();
+
+        if(!response.ok)
+        {
+            throw new Error(
+                data.error||'Unable to request verification code'
+            );
+        }
+
+        return data;
+    }
+
+
+    // ================ FORGOT PASSWORD FORM ================
+
+    forgotForm.addEventListener('submit',async(e)=>
+    {
+        e.preventDefault();
+
+        if(requestBusy) return;
+
+        forgotError.textContent='';
+
+        const email=document.getElementById('forgotEmail')
+                            .value.trim().toLowerCase();
+
+        const button=document.getElementById('sendCodeButton');
+
+        requestBusy=true;
+        button.disabled=true;
+        button.textContent='Sending...';
+
+        try
+        {
+            // Send the email to the backend
+            await requestVerificationCode(email);
+
+            recoveryEmail=email;
+
+            resetForm.reset();
+
+            document.getElementById('resetEmail').value=
+                recoveryEmail;
+
+            // Display the reset password form
+            showCard(resetCard);
+
+            resetSuccess.textContent=
+                'If your email is registered, a verification code will be sent. The code expires in 10 minutes.';
+        }
+        catch(err)
+        {
+            forgotError.textContent=err.message;
+        }
+        finally
+        {
+            requestBusy=false;
+            button.disabled=false;
+            button.textContent='Send Verification Code';
+        }
+    });
+
+
+    // ================ RESEND VERIFICATION CODE ================
+
+    document.getElementById('resendLink')
+        .addEventListener('click',async(e)=>
+    {
+        e.preventDefault();
+
+        if(requestBusy) return;
+
+        resetError.textContent='';
+        resetSuccess.textContent='';
+
+        const link=document.getElementById('resendLink');
+
+        requestBusy=true;
+        link.textContent='Sending...';
+
+        try
+        {
+            await requestVerificationCode(recoveryEmail);
+
+            document.getElementById('verificationCode').value='';
+
+            resetSuccess.textContent=
+                'If your email is registered, a new verification code will be sent.';
+        }
+        catch(err)
+        {
+            resetError.textContent=err.message;
+        }
+        finally
+        {
+            requestBusy=false;
+            link.textContent='Resend code';
+        }
+    });
+
+
+    // ================ RESET PASSWORD FORM ================
+
+    resetForm.addEventListener('submit',async(e)=>
+    {
+        e.preventDefault();
+
+        if(requestBusy) return;
+
+        resetError.textContent='';
+        resetSuccess.textContent='';
+
+        const code=document.getElementById('verificationCode')
+                           .value.trim();
+
+        const newPassword=document.getElementById('newPassword')
+                                  .value;
+
+        const confirmPassword=document.getElementById('confirmPassword')
+                                      .value;
+
+        // Check verification code format
+        if(!/^\d{6}$/.test(code))
+        {
+            resetError.textContent=
+                'Please enter a valid six-digit verification code';
+
+            return;
+        }
+
+        // Check password length
+        if(newPassword.length<8)
+        {
+            resetError.textContent=
+                'Password must be at least 8 characters';
+
+            return;
+        }
+
+        // Check if both passwords match
+        if(newPassword!==confirmPassword)
+        {
+            resetError.textContent='Passwords do not match';
+
+            return;
+        }
+
+        const button=document.getElementById('resetButton');
+
+        requestBusy=true;
+        button.disabled=true;
+        button.textContent='Resetting password...';
+
+        try
+        {
+            const response=await fetch('/user/reset-password',{
+                method:'PATCH',
+
+                headers:{
+                    'Content-Type':'application/json'
+                },
+
+                body:JSON.stringify({
+                    email:recoveryEmail,
+                    code:code,
+                    new_password:newPassword
+                })
+            });
+
+            const data=await response.json();
+
+            if(!response.ok)
+            {
+                resetError.textContent=
+                    data.error||'Unable to reset password';
+
+                return;
+            }
+
+            // Clear the forms
+            resetForm.reset();
+            loginForm.reset();
+
+            // Reuse the email on the login page
+            document.getElementById('email').value=recoveryEmail;
+
+            recoveryEmail='';
+
+            // Return the user to the login form
+            showCard(loginCard);
+
+            loginSuccess.textContent=
+                'Password reset successfully! You can now log in with your new password.';
+        }
+        catch(err)
+        {
+            resetError.textContent=
+                'Unable to connect. Please try again.';
+        }
+        finally
+        {
+            requestBusy=false;
+            button.disabled=false;
+            button.textContent='Reset Password';
+        }
+    });
+
+</script>
+
 </body>
 </html>
