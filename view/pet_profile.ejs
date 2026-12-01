@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Profile</title>
 
-    <title>Pet Profile</title>
+<script src="/js/theme.js"></script>
 
-    <link rel="stylesheet" href="/css/pet_profile.css">
+<link rel="stylesheet" href="/css/pet_profile.css">
 </head>
 
 <body>
@@ -225,8 +226,7 @@
 
     </div>
 
-
-    <!-- EXPENSES SECTION -->
+<!-- EXPENSES SECTION -->
 
 <div id="expensesSection" style="display: none;">
 
@@ -239,8 +239,6 @@
         </button>
 
     </div>
-
-    <!-- EXPENSE SUMMARY -->
 
     <div class="expense-summary">
 
@@ -288,36 +286,7 @@
 </div>
 
 </div>
-<!-- MEDICAL RECORDS SECTION -->
-
-<div id="medicalRecordsSection" style="display: none;">
-
-    <div class="appointment-heading">
-
-        <h2>📋 Medical Records</h2>
-
-        <button id="addMedicalRecordButton" class="add-button">
-            + Add Medical Record
-        </button>
-
-    </div>
-
-    <div id="medicalRecordsList"></div>
-
-</div>
-        <p id="expenseSummaryError" class="form-error"></p>
-
-        <div id="expensesList"></div>
-
-    </div>
-
-</div>
-
-
-<!-- ========================================
-     APPOINTMENT MODAL
-======================================== -->
-
+   
 <div id="appointmentModal" class="modal">
 
     <div class="modal-content">
@@ -837,7 +806,18 @@
 // ========================================
 
 const petId = Number('<%= id %>');
+function getToday()
+{
+    const today = new Date();
 
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+}
+
+document.getElementById('date_given').max = getToday();
 async function loadPet()
 {
     try {
@@ -1690,24 +1670,29 @@ setupCareModule({
     },
 
     validate: function(data)
+{
+    if(!data.vac_name)
     {
-        if(!data.vac_name)
-        {
-            return 'Please enter a vaccine name';
-        }
-
-        if(!data.date_given || !data.next_vaccine_date)
-        {
-            return 'Please enter both dates';
-        }
-
-        if(data.next_vaccine_date < data.date_given)
-        {
-            return 'Next vaccination date cannot be before the date given';
-        }
-
-        return null;
+        return 'Please enter a vaccine name';
     }
+
+    if(!data.date_given || !data.next_vaccine_date)
+    {
+        return 'Please enter both dates';
+    }
+
+    if(data.date_given > getToday())
+    {
+        return 'Date given cannot be in the future';
+    }
+
+    if(data.next_vaccine_date < data.date_given)
+    {
+        return 'Next vaccination date cannot be before the date given';
+    }
+
+    return null;
+}
 
 });
 

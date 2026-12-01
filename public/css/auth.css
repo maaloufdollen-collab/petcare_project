@@ -267,3 +267,196 @@ button:active {
     border-radius: 12px;
     margin: 18px 0;
 }
+/* ================= THEME SELECTOR ================= */
+
+.form-panel {
+    position: relative;
+    padding-top: 85px;
+}
+
+.theme-control {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-control label {
+    margin: 0;
+    font-size: 13px;
+}
+
+.theme-control select {
+    padding: 9px 14px;
+    border: 2px solid #d5c5ef;
+    border-radius: 12px;
+    background: #fbf9ff;
+    color: #7357a5;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ================= DARK MODE ================= */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background: #252033;
+    color: #eee1ff;
+}
+
+/* Welcome panel */
+
+html[data-theme="dark"] .welcome-panel {
+    background: linear-gradient(
+        145deg,
+        #59446b,
+        #494b70
+    );
+}
+
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] h1 {
+    color: #e5d5ff;
+}
+
+html[data-theme="dark"] .welcome-panel p {
+    color: #eee1ff;
+}
+
+html[data-theme="dark"] .welcome-note {
+    color: #e4b8d5;
+}
+
+html[data-theme="dark"] .welcome-panel::after {
+    color: #d9a6c4;
+}
+
+html[data-theme="dark"] .pet-art {
+    filter: drop-shadow(0 15px 10px #25203366);
+}
+
+/* Form panel and cards */
+
+html[data-theme="dark"] .form-panel {
+    background: #30283f;
+}
+
+html[data-theme="dark"] .form-card {
+    background: #3b314e;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .paw-icon {
+    background: #c6b3e9;
+}
+
+html[data-theme="dark"] h2 {
+    color: #e5d5ff;
+}
+
+html[data-theme="dark"] .subtitle {
+    color: #d1c1e7;
+}
+
+html[data-theme="dark"] label {
+    color: #eee1ff;
+}
+
+/* Input fields */
+
+html[data-theme="dark"] input {
+    background: #514362;
+    color: #eee1ff;
+    border-color: #8874a5;
+}
+
+html[data-theme="dark"] input::placeholder {
+    color: #c7b8db;
+}
+
+html[data-theme="dark"] input:focus {
+    border-color: #c6b3e9;
+    box-shadow: 0 0 0 4px #65547e;
+}
+
+html[data-theme="dark"] input[readonly] {
+    background: #453953;
+    color: #d1c1e7;
+}
+
+/* Buttons */
+
+html[data-theme="dark"] button {
+    background: #d9a6c4;
+    color: #30243f;
+    box-shadow: 0 6px 0 #a77d99;
+}
+
+html[data-theme="dark"] button:hover {
+    background: #e7bad4;
+}
+
+html[data-theme="dark"] button:active {
+    box-shadow: 0 2px 0 #a77d99;
+}
+
+html[data-theme="dark"] button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Links */
+
+html[data-theme="dark"] .forgot,
+html[data-theme="dark"] .switch-page a,
+html[data-theme="dark"] .recovery-links a {
+    color: #c6b3e9;
+}
+
+/* Error and success messages */
+
+html[data-theme="dark"] .error-message:not(:empty) {
+    background: #573448;
+    color: #ffb8c9;
+}
+
+html[data-theme="dark"] .success-message {
+    background: #394961;
+    color: #c4dfff;
+}
+
+/* Theme selector */
+
+html[data-theme="dark"] .theme-control select {
+    background: #514362;
+    color: #eee1ff;
+    border-color: #8874a5;
+}
+
+/* Keyboard accessibility */
+
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] select:focus-visible {
+    outline: 2px solid #c6b3e9;
+    outline-offset: 4px;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 800px) {
+    .form-panel {
+        padding-top: 80px;
+    }
+
+    .theme-control {
+        top: 20px;
+        right: 20px;
+    }
+}

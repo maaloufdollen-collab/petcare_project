@@ -1092,3 +1092,550 @@ button {
     max-height: 90vh;
     overflow-y: auto;
 }
+/* ==========================================
+   APPEARANCE SETTINGS
+========================================== */
+
+.appearance-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.appearance-settings label {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: #7353a5;
+}
+
+.appearance-settings select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dfd0f8;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #655380;
+    font: inherit;
+    cursor: pointer;
+}
+
+.appearance-settings select:focus {
+    outline: 2px solid #a58ad8;
+    outline-offset: 2px;
+}
+
+/* Allow scrolling on shorter desktop screens */
+
+@media (min-width: 701px) {
+
+    .sidebar {
+        overflow-y: auto;
+    }
+
+    .sidebar > * {
+        flex-shrink: 0;
+    }
+
+}
+
+
+/* ==========================================
+   DARK MODE COLOR PALETTE
+========================================== */
+
+html[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --dark-background: #252033;
+    --dark-container: #3b314e;
+    --dark-input: #514362;
+    --dark-border: #65547e;
+
+    --dark-heading: #e5d5ff;
+    --dark-text: #eee1ff;
+    --dark-muted: #d1c1e7;
+
+    --pastel-purple: #b5a0db;
+    --pastel-blue: #a5c5e3;
+    --pastel-pink: #d9a6c4;
+    --pastel-periwinkle: #a8b2df;
+    --pastel-lavender: #c5addb;
+
+    --pastel-text: #30243f;
+    --pastel-secondary-text: #40334e;
+}
+
+
+/* ==========================================
+   MAIN BACKGROUND
+========================================== */
+
+[data-theme="dark"] body {
+    background: var(--dark-background);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .topbar h1,
+[data-theme="dark"] .topbar .eyebrow {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .topbar p {
+    color: var(--dark-muted);
+}
+
+[data-theme="dark"] .avatar {
+    background: var(--pastel-lavender);
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+[data-theme="dark"] .sidebar {
+    background: var(--dark-container);
+}
+
+[data-theme="dark"] .sidebar h2 {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .sidebar nav a {
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .sidebar nav a:hover,
+[data-theme="dark"] .sidebar nav a.active {
+    background: var(--pastel-purple);
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .appearance-settings label {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .appearance-settings select {
+    background: var(--dark-input);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .logout {
+    background: var(--pastel-pink);
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .logout:hover {
+    background: #ebbbd7;
+}
+
+
+/* ==========================================
+   DASHBOARD STATISTICS
+========================================== */
+
+[data-theme="dark"] .stat-card.pink {
+    background: var(--pastel-pink);
+}
+
+[data-theme="dark"] .stat-card.yellow {
+    background: var(--pastel-purple);
+}
+
+[data-theme="dark"] .stat-card.green {
+    background: var(--pastel-blue);
+}
+
+[data-theme="dark"] .stat-card.purple {
+    background: var(--pastel-periwinkle);
+}
+
+[data-theme="dark"] .stat-card h3,
+[data-theme="dark"] .stat-number {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .stat-card p {
+    color: var(--pastel-secondary-text);
+}
+
+
+/* ==========================================
+   CONTENT SECTIONS
+========================================== */
+
+[data-theme="dark"] .content-card {
+    background: var(--dark-container);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .content-card h2 {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .content-card p {
+    color: var(--dark-muted);
+}
+
+[data-theme="dark"] .pet-placeholder,
+[data-theme="dark"] .feature-placeholder,
+[data-theme="dark"] .dashboard-empty {
+    background: var(--dark-input);
+    border-color: var(--dark-border);
+    color: var(--dark-muted);
+}
+
+[data-theme="dark"] .pet-placeholder h3 {
+    color: var(--dark-heading);
+}
+
+
+/* ==========================================
+   PET CARDS
+========================================== */
+
+[data-theme="dark"] .pet-card {
+    background: var(--pastel-lavender);
+}
+
+[data-theme="dark"] .pet-card:nth-child(3n+2) {
+    background: var(--pastel-blue);
+}
+
+[data-theme="dark"] .pet-card:nth-child(3n+3) {
+    background: var(--pastel-pink);
+}
+
+[data-theme="dark"] .pet-card h3 {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .pet-card p {
+    color: var(--pastel-secondary-text);
+}
+
+[data-theme="dark"] .pet-emoji {
+    background: #eee1ff;
+}
+
+[data-theme="dark"] .pet-actions {
+    border-top-color: rgba(48, 36, 63, 0.2);
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+[data-theme="dark"] .add-button,
+[data-theme="dark"] .save-reminder-button {
+    background: var(--pastel-pink);
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .add-button:hover:not(:disabled),
+[data-theme="dark"] .save-reminder-button:hover:not(:disabled) {
+    background: #ebbbd7;
+}
+
+[data-theme="dark"] .profile-button {
+    background: #514362;
+    color: #eee1ff;
+}
+
+[data-theme="dark"] .profile-button:hover {
+    background: #65547e;
+}
+
+[data-theme="dark"] .edit-button {
+    background: #e5d5ff;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .edit-button:hover {
+    background: #f0e5ff;
+}
+
+[data-theme="dark"] .delete-button,
+[data-theme="dark"] .cancel-reminder-button {
+    background: #f4c3d7;
+    color: #65334d;
+}
+
+[data-theme="dark"] .delete-button:hover,
+[data-theme="dark"] .cancel-reminder-button:hover {
+    background: #ffdaea;
+}
+
+
+/* ==========================================
+   MODALS AND FORMS
+========================================== */
+
+[data-theme="dark"] .modal {
+    background: rgba(15, 10, 25, 0.7);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--dark-container);
+}
+
+[data-theme="dark"] .modal-heading h2 {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .modal-content p {
+    color: var(--dark-muted);
+}
+
+[data-theme="dark"] .close-button {
+    background: var(--dark-input);
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] #addPetForm label,
+[data-theme="dark"] #vetForm label,
+[data-theme="dark"] .manual-reminder-form label {
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] #addPetForm input,
+[data-theme="dark"] #addPetForm select,
+[data-theme="dark"] #vetForm input,
+[data-theme="dark"] .manual-reminder-form input,
+[data-theme="dark"] .manual-reminder-form textarea {
+    background: var(--dark-input);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+    color: #c7b8db;
+}
+
+[data-theme="dark"] #addPetForm input:focus,
+[data-theme="dark"] #addPetForm select:focus,
+[data-theme="dark"] #vetForm input:focus,
+[data-theme="dark"] .manual-reminder-form input:focus,
+[data-theme="dark"] .manual-reminder-form textarea:focus {
+    border-color: var(--pastel-purple);
+}
+
+[data-theme="dark"] #addPetForm .form-error,
+[data-theme="dark"] .form-error,
+[data-theme="dark"] .notification-error,
+[data-theme="dark"] .manual-reminder-form .manual-reminder-error {
+    color: #ffb5cd;
+}
+
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+[data-theme="dark"] .notification-button {
+    background: var(--dark-container);
+}
+
+[data-theme="dark"] .notification-button:hover {
+    background: var(--dark-input);
+}
+
+[data-theme="dark"] .notification-count {
+    background: var(--pastel-pink);
+    color: var(--pastel-text);
+    border-color: var(--dark-background);
+}
+
+[data-theme="dark"] .notification-dropdown {
+    background: var(--dark-container);
+    border-color: var(--dark-border);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .notification-header,
+[data-theme="dark"] .notification-footer {
+    border-color: var(--dark-border);
+}
+
+[data-theme="dark"] .notification-header h3 {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .notification-summary,
+[data-theme="dark"] .notification-footer,
+[data-theme="dark"] .notification-empty {
+    color: var(--dark-muted);
+}
+
+[data-theme="dark"] .notification-empty h4 {
+    color: var(--dark-heading);
+}
+
+
+/* Individual notification cards */
+
+[data-theme="dark"] .notification-item {
+    background: var(--pastel-lavender);
+}
+
+[data-theme="dark"] .notification-item.vaccination {
+    background: var(--pastel-blue);
+}
+
+[data-theme="dark"] .notification-item.appointment {
+    background: var(--pastel-periwinkle);
+}
+
+[data-theme="dark"] .notification-item.medication {
+    background: var(--pastel-purple);
+}
+
+[data-theme="dark"] .notification-item.feeding {
+    background: var(--pastel-lavender);
+}
+
+[data-theme="dark"] .notification-item.manual {
+    background: var(--pastel-pink);
+}
+
+[data-theme="dark"] .notification-icon {
+    background: #eee1ff;
+}
+
+[data-theme="dark"] .notification-content h4 {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .notification-content .notification-message,
+[data-theme="dark"] .notification-date {
+    color: var(--pastel-secondary-text);
+}
+
+[data-theme="dark"] .notification-complete {
+    background: #514362;
+    color: #eee1ff;
+}
+
+[data-theme="dark"] .notification-complete:hover {
+    background: #65547e;
+}
+
+
+/* ==========================================
+   MANUAL REMINDERS
+========================================== */
+
+[data-theme="dark"] .manual-reminder-section {
+    border-color: var(--dark-border);
+}
+
+[data-theme="dark"] .add-reminder-button {
+    background: var(--pastel-purple);
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .add-reminder-button:hover {
+    background: #c6b3e9;
+}
+
+[data-theme="dark"] .manual-reminder-form {
+    background: var(--dark-input);
+}
+
+[data-theme="dark"] .manual-reminder-form h3 {
+    color: var(--dark-heading);
+}
+
+
+/* ==========================================
+   DASHBOARD RECORDS
+========================================== */
+
+[data-theme="dark"] .dashboard-record {
+    background: var(--pastel-lavender);
+}
+
+[data-theme="dark"] .dashboard-record.appointment-record {
+    background: var(--pastel-periwinkle);
+}
+
+[data-theme="dark"] .dashboard-record.vaccination-record {
+    background: var(--pastel-blue);
+}
+
+[data-theme="dark"] .dashboard-record.medication-record {
+    background: var(--pastel-purple);
+}
+
+[data-theme="dark"] .dashboard-record h4 {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .dashboard-record p {
+    color: var(--pastel-secondary-text);
+}
+
+[data-theme="dark"] .dashboard-record-status {
+    background: #e5d5ff;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .dashboard-record-status.overdue {
+    background: #f4c3d7;
+    color: #65334d;
+}
+
+[data-theme="dark"] .dashboard-profile-link {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .dashboard-error {
+    background: #f4c3d7;
+    color: #65334d;
+}
+
+
+/* ==========================================
+   VETERINARIANS
+========================================== */
+
+[data-theme="dark"] .vet-card {
+    background: var(--pastel-lavender);
+    border-color: #c6b3e9;
+}
+
+[data-theme="dark"] .vet-card:nth-child(3n+2) {
+    background: var(--pastel-blue);
+}
+
+[data-theme="dark"] .vet-card:nth-child(3n+3) {
+    background: var(--pastel-pink);
+}
+
+[data-theme="dark"] .vet-card h3 {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .vet-card p {
+    color: var(--pastel-secondary-text);
+}
+
+[data-theme="dark"] .vet-card .vet-clinic {
+    border-bottom-color: rgba(48, 36, 63, 0.2);
+}
+
+
+/* ==========================================
+   KEYBOARD FOCUS
+========================================== */
+
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] select:focus-visible {
+    outline: 2px solid #eee1ff;
+    outline-offset: 3px;
+}

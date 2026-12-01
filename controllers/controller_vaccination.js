@@ -60,6 +60,16 @@ async function getBypetName(req,res)
     }
 }
 
+function getToday()
+{
+    const today=new Date();
+    const year=today.getFullYear();
+    const month=String(today.getMonth()+1).padStart(2,'0');
+    const day=String(today.getDate()).padStart(2,'0');
+
+    return `${year}-${month}-${day}`;
+}
+
 async function create(req,res)
 {
     try{
@@ -70,6 +80,16 @@ async function create(req,res)
         if(!vac_name || !date_given || !next_vaccine_date || !p_id) //if the user didnt enter one parameter
         {
             return res.status(400).json({error:'Missing fields'});
+        }
+        //check if the date given is in the future
+        if(date_given>getToday())
+        {
+            return res.status(400).json({error:'Date given cannot be in the future'});
+        }
+        //Check the order od vaccination dates
+        if(next_vaccine_date<date_given)
+        {
+            return res.status(400).json({error:'Next vaccination date cannot be before given date'});
         }
         //check if the pet belongs to the logged-in user
         const pet = await vacc_model.checkPetOwner(p_id, user_id);
@@ -101,6 +121,19 @@ async function update(req,res)
         if(!vaccination)
         {
             return res.status(404).json({error:'Vaccination was not found'});
+        }
+        //Retreive the final dates after the update 
+        const finalDateGiven=date_given??vaccination.date_given;
+        const finalNext=next_vaccine_date??vaccination.next_vaccine_date;
+        //Check if date given is in the future
+        if(finalDateGiven>getToday())
+        {
+            return res.status(400).json({error:'Date given cannot be in the future'});
+        }
+        //Check the order of dates
+        if(finalNext<finalDateGiven)
+        {
+            return res.status(400).json({error:'Next Vaccination date cannot be before given date'});
         }
         if(p_id !== undefined) //if the user entered a pet id
         {

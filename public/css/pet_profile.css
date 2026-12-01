@@ -1075,3 +1075,480 @@ a.care-card {
     }
 
 }
+
+/* ==========================================
+   PET PROFILE DARK MODE
+========================================== */
+
+html[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --dark-background: #252033;
+    --dark-container: #3b314e;
+    --dark-input: #514362;
+    --dark-border: #65547e;
+
+    --dark-heading: #e5d5ff;
+    --dark-text: #eee1ff;
+    --dark-muted: #d1c1e7;
+
+    --pastel-text: #30243f;
+    --pastel-secondary-text: #40334e;
+
+    --appointment-color: #a99bcf;
+    --vaccination-color: #9ebfdf;
+    --medication-color: #b5a0db;
+    --allergy-color: #d9a6c4;
+    --feeding-color: #c5addb;
+    --activity-color: #a8b2df;
+    --expense-color: #c4a4ce;
+    --medical-color: #a5c5e3;
+}
+
+
+/* ==========================================
+   MAIN BACKGROUND
+========================================== */
+
+[data-theme="dark"] body {
+    background: var(--dark-background);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .back-button {
+    background: #b5a0db;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .back-button:hover {
+    background: #c6b3e9;
+}
+
+
+/* ==========================================
+   PET PROFILE INFORMATION
+========================================== */
+
+[data-theme="dark"] .profile-card {
+    background: var(--dark-container);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .pet-avatar {
+    background: #c6b3e9;
+}
+
+[data-theme="dark"] .pet-heading h1 {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .pet-heading p {
+    color: var(--dark-muted);
+}
+
+[data-theme="dark"] .species-tag {
+    background: #a5c5e3;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .birthday-box {
+    background: #b5a0db;
+}
+
+[data-theme="dark"] .gender-box {
+    background: #d9a6c4;
+}
+
+[data-theme="dark"] .weight-box {
+    background: #a5c5e3;
+}
+
+[data-theme="dark"] .info-box h3,
+[data-theme="dark"] .info-box p {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .section-title {
+    color: var(--dark-heading);
+}
+
+
+/* ==========================================
+   PET CARE CARDS
+========================================== */
+
+[data-theme="dark"] .appointments {
+    background: var(--appointment-color);
+}
+
+[data-theme="dark"] .vaccinations {
+    background: var(--vaccination-color);
+}
+
+[data-theme="dark"] .medications {
+    background: var(--medication-color);
+}
+
+[data-theme="dark"] .allergies {
+    background: var(--allergy-color);
+}
+
+[data-theme="dark"] .feeding {
+    background: var(--feeding-color);
+}
+
+[data-theme="dark"] .activities {
+    background: var(--activity-color);
+}
+
+[data-theme="dark"] .expenses {
+    background: var(--expense-color);
+}
+
+[data-theme="dark"] .medical-records {
+    background: var(--medical-color);
+}
+
+[data-theme="dark"] .care-card h3 {
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .care-card p {
+    color: var(--pastel-secondary-text);
+}
+
+[data-theme="dark"] .care-card {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   CARE SECTION CONTAINERS
+========================================== */
+
+[data-theme="dark"] #appointmentsSection,
+[data-theme="dark"] #vaccinationsSection,
+[data-theme="dark"] #medicationsSection,
+[data-theme="dark"] #allergiesSection,
+[data-theme="dark"] #feedingSection,
+[data-theme="dark"] #activitiesSection,
+[data-theme="dark"] #expensesSection,
+[data-theme="dark"] #medicalRecordsSection {
+
+    background: var(--dark-container);
+    color: var(--dark-text);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] #appointmentsSection h2,
+[data-theme="dark"] #vaccinationsSection h2,
+[data-theme="dark"] #medicationsSection h2,
+[data-theme="dark"] #allergiesSection h2,
+[data-theme="dark"] #feedingSection h2,
+[data-theme="dark"] #activitiesSection h2,
+[data-theme="dark"] #expensesSection h2,
+[data-theme="dark"] #medicalRecordsSection h2 {
+
+    color: var(--dark-heading);
+}
+
+
+/* ==========================================
+   INDIVIDUAL RECORD CARDS
+========================================== */
+
+[data-theme="dark"] .appointment-card {
+    background: var(--appointment-color);
+}
+
+[data-theme="dark"] .vaccination-card {
+    background: var(--vaccination-color);
+}
+
+[data-theme="dark"] .medication-card {
+    background: var(--medication-color);
+}
+
+[data-theme="dark"] .allergy-card {
+    background: var(--allergy-color);
+}
+
+[data-theme="dark"] .feeding-card {
+    background: var(--feeding-color);
+}
+
+[data-theme="dark"] .activity-card {
+    background: var(--activity-color);
+}
+
+[data-theme="dark"] .expense-card {
+    background: var(--expense-color);
+}
+
+[data-theme="dark"] .medical-record-card {
+    background: var(--medical-color);
+}
+
+
+/* Record headings */
+
+[data-theme="dark"] .appointment-card h3,
+[data-theme="dark"] .vaccination-card h3,
+[data-theme="dark"] .medication-card h3,
+[data-theme="dark"] .allergy-card h3,
+[data-theme="dark"] .feeding-card h3,
+[data-theme="dark"] .activity-card h3,
+[data-theme="dark"] .expense-card h3,
+[data-theme="dark"] .medical-record-card h3 {
+
+    color: var(--pastel-text);
+}
+
+
+/* Record descriptions */
+
+[data-theme="dark"] .appointment-card p,
+[data-theme="dark"] .vaccination-card p,
+[data-theme="dark"] .medication-card p,
+[data-theme="dark"] .allergy-card p,
+[data-theme="dark"] .feeding-card p,
+[data-theme="dark"] .activity-card p,
+[data-theme="dark"] .expense-card p,
+[data-theme="dark"] .medical-record-card p {
+
+    color: var(--pastel-secondary-text);
+}
+
+
+/* ==========================================
+   APPOINTMENT STATUS
+========================================== */
+
+[data-theme="dark"] .appointment-status {
+    background: #e5d5ff;
+    color: #40334e;
+}
+
+[data-theme="dark"] .appointment-status.completed {
+    background: #c5dff5;
+    color: #304b68;
+}
+
+[data-theme="dark"] .appointment-status.scheduled {
+    background: #e5d5ff;
+    color: #514362;
+}
+
+[data-theme="dark"] .appointment-status.cancelled {
+    background: #f4c3d7;
+    color: #65334d;
+}
+
+
+/* ==========================================
+   ALLERGY SEVERITY
+========================================== */
+
+[data-theme="dark"] .allergy-severity {
+    background: #e5d5ff;
+    color: #40334e;
+}
+
+[data-theme="dark"] .allergy-severity.mild {
+    background: #c5dff5;
+    color: #304b68;
+}
+
+[data-theme="dark"] .allergy-severity.moderate {
+    background: #e5d5ff;
+    color: #514362;
+}
+
+[data-theme="dark"] .allergy-severity.severe {
+    background: #ffb5c8;
+    color: #752d4c;
+}
+
+
+/* ==========================================
+   FEEDING TIME AND ACTIVITY DURATION
+========================================== */
+
+[data-theme="dark"] .feeding-time {
+    background: #e5d5ff;
+    color: #514362;
+}
+
+[data-theme="dark"] .activity-duration {
+    background: #d5e6ff;
+    color: #304b68;
+}
+
+
+/* ==========================================
+   EXPENSE SUMMARY
+========================================== */
+
+[data-theme="dark"] .total-expenses-box {
+    background: #b5a0db;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .monthly-expenses-box {
+    background: #a5c5e3;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .expense-card .expense-amount {
+    color: var(--pastel-text);
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+[data-theme="dark"] .add-button {
+    background: #d9a6c4;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .add-button:hover:not(:disabled) {
+    background: #ebbbd7;
+}
+
+[data-theme="dark"] .edit-button {
+    background: #e5d5ff;
+    color: var(--pastel-text);
+}
+
+[data-theme="dark"] .edit-button:hover {
+    background: #f0e5ff;
+}
+
+[data-theme="dark"] .delete-button {
+    background: #f4c3d7;
+    color: #65334d;
+}
+
+[data-theme="dark"] .delete-button:hover:not(:disabled) {
+    background: #ffdaea;
+}
+
+
+/* ==========================================
+   ALL MODALS
+========================================== */
+
+[data-theme="dark"] .modal {
+    background: rgba(15, 10, 25, 0.7);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--dark-container);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .modal-heading h2 {
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .close-button {
+    background: var(--dark-input);
+    color: var(--dark-heading);
+}
+
+[data-theme="dark"] .close-button:hover {
+    background: var(--dark-border);
+}
+
+
+/* ==========================================
+   ALL FORM LABELS
+========================================== */
+
+[data-theme="dark"] .modal-content form label {
+    color: var(--dark-text);
+}
+
+
+/* ==========================================
+   ALL FORM INPUTS
+========================================== */
+
+[data-theme="dark"] .modal-content form input,
+[data-theme="dark"] .modal-content form select,
+[data-theme="dark"] .modal-content form textarea {
+
+    background: var(--dark-input);
+    border-color: var(--dark-border);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .modal-content input::placeholder,
+[data-theme="dark"] .modal-content textarea::placeholder {
+
+    color: #c7b8db;
+}
+
+[data-theme="dark"] .modal-content form input:focus,
+[data-theme="dark"] .modal-content form select:focus,
+[data-theme="dark"] .modal-content form textarea:focus {
+
+    border-color: #c6b3e9;
+    outline: 2px solid #c6b3e9;
+    outline-offset: 1px;
+}
+
+
+/* ==========================================
+   ERROR MESSAGES
+========================================== */
+
+[data-theme="dark"] .form-error {
+    color: #ffb5cd;
+}
+
+
+/* ==========================================
+   KEYBOARD FOCUS
+========================================== */
+
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] a:focus-visible {
+
+    outline: 2px solid #eee1ff;
+    outline-offset: 3px;
+}
+/* ==========================================
+   DARK MODE FORM FIX
+========================================== */
+
+html[data-theme="dark"] .modal-content form label {
+    color: #eee1ff !important;
+}
+
+html[data-theme="dark"] .modal-content form input,
+html[data-theme="dark"] .modal-content form select,
+html[data-theme="dark"] .modal-content form textarea {
+    background: #514362 !important;
+    color: #eee1ff !important;
+    border-color: #8874a5 !important;
+    color-scheme: dark;
+}
+
+/* Calendar and clock icons */
+
+html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+html[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+    opacity: 1;
+    cursor: pointer;
+}
+
+/* Placeholder text */
+
+html[data-theme="dark"] .modal-content input::placeholder,
+html[data-theme="dark"] .modal-content textarea::placeholder {
+    color: #c7b8db;
+}
